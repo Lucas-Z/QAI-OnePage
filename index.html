@@ -193,7 +193,7 @@ form.cf{background:var(--sf);border:1px solid var(--ln);border-radius:20px;paddi
 .cf .chk{display:flex;gap:10px;align-items:flex-start;color:var(--mu);font-size:14px}
 .cf .chk input{width:20px;min-height:20px;height:20px;margin-top:2px;accent-color:var(--ac)}
 .cf .hint{font-size:13px;color:var(--mu)}
-#cfmsg{font-size:15px}#cfmsg.bad{color:var(--ko)}#cfmsg.good{color:var(--ok)}
+#cfmsg{font-size:15px}#cfmsg a{display:inline-block;margin-top:6px}#cfmsg.bad{color:var(--ko)}#cfmsg.good{color:var(--ok)}
 .cf [aria-invalid=true]{border-color:var(--ko)}
 footer{padding:36px max(5vw,18px);border-top:1px solid var(--ln);color:var(--mu);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
@@ -352,8 +352,8 @@ footer details{max-width:620px}footer summary{cursor:pointer}
       <h2>Parlons de vos parcours critiques.</h2>
       <p class="lead">Un premier échange de 30 minutes pour identifier ce qui mérite d'être surveillé chez vous. Sans engagement.</p>
       <div class="coords">
-        <div><span>E-mail</span><a id="c-mail" class="todo" href="#contact">[votre adresse e-mail]</a></div>
-        <div><span>Téléphone</span><a id="c-tel" class="todo" href="#contact">[votre numéro]</a></div>
+        <div><span>E-mail</span><a id="c-mail" href="mailto:contact@qai.com">contact@qai.com</a></div>
+        <div><span>Téléphone</span><a id="c-tel" href="tel:0683149936">06.83.14.99.36</a></div>
         <div><span>LinkedIn</span><span class="todo" style="width:auto">[lien du profil LinkedIn]</span></div>
       </div>
     </div>
@@ -377,7 +377,7 @@ footer details{max-width:620px}footer summary{cursor:pointer}
 <footer><div class="wrap">
   <p>QAI · Lucas <span class="todo">[Nom]</span> · Tests de non-régression par agents IA</p>
   <details><summary>Mentions légales</summary>
-    <p style="margin-top:8px">Éditeur : Lucas <span class="todo">[Nom]</span>, entrepreneur individuel, SIRET <span class="todo">[à compléter]</span>, <span class="todo">[adresse]</span>. Hébergement : <span class="todo">[nom et adresse de l'hébergeur]</span>. Les données du formulaire servent uniquement à vous recontacter et ne sont pas cédées à des tiers.</p>
+    <p style="margin-top:8px">Éditeur : Lucas <span class="todo">[Nom]</span>, entrepreneur individuel, SIRET <span class="todo">[à compléter]</span>, <span class="todo">[adresse]</span>. Hébergement : GitHub Inc., 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis. Les données du formulaire servent uniquement à vous recontacter et ne sont pas cédées à des tiers.</p>
   </details>
 </div></footer>
 
@@ -387,12 +387,12 @@ footer details{max-width:620px}footer summary{cursor:pointer}
    email / telephone : vos coordonnées affichées sur le site.
    formEndpoint      : l'adresse du service de formulaire (ex. Formspree : https://formspree.io/f/XXXXXXX).
    Tant que formEndpoint est vide, le formulaire n'envoie rien et le dit. */
-const CONTACT = { email: '', telephone: '', formEndpoint: '' };
+const CONTACT = { email: 'contact@qai.com', telephone: '06.83.14.99.36', formEndpoint: '' };
 
 /* ---------- coordonnées ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 if (CONTACT.email) { const a = $('#c-mail'); a.textContent = CONTACT.email; a.href = 'mailto:' + CONTACT.email; a.classList.remove('todo'); }
-if (CONTACT.telephone) { const a = $('#c-tel'); a.textContent = CONTACT.telephone; a.href = 'tel:' + CONTACT.telephone.replace(/\s/g, ''); a.classList.remove('todo'); }
+if (CONTACT.telephone) { const a = $('#c-tel'); a.textContent = CONTACT.telephone; a.href = 'tel:' + CONTACT.telephone.replace(/[^\d+]/g, ''); a.classList.remove('todo'); }
 
 /* ---------- formulaire de contact ---------- */
 const cf = $('#cf'), cfmsg = $('#cfmsg');
@@ -408,7 +408,15 @@ cf.addEventListener('submit', async e => {
   if (tel && !/^[+\d][\d\s.\-()]{7,}$/.test(tel)) bad.push(f.telephone);
   if (bad.length) { bad.forEach(el => el.setAttribute('aria-invalid', 'true')); bad[0].focus(); return say('Merci d\'indiquer votre nom et un e-mail ou un téléphone valide.', 'bad'); }
   if (!f.rgpd.checked) { f.rgpd.focus(); return say('Merci de cocher la case d\'accord pour être recontacté.', 'bad'); }
-  if (!CONTACT.formEndpoint) return say('Le formulaire n\'est pas encore branché : votre message n\'a pas été envoyé.' + (CONTACT.email ? ' Écrivez directement à ' + CONTACT.email + '.' : ''), 'bad');
+  if (!CONTACT.formEndpoint) {
+    say('Le formulaire en ligne n\'est pas encore actif : votre demande n\'a pas été envoyée.' + (CONTACT.email ? ' Écrivez directement à ' + CONTACT.email + (CONTACT.telephone ? ' ou appelez le ' + CONTACT.telephone : '') + '. ' : ''), 'bad');
+    if (CONTACT.email) {
+      const body = `Nom : ${f.nom.value}\nEntreprise : ${f.entreprise.value}\nE-mail : ${mail}\nTéléphone : ${tel}\n\n${f.message.value}`;
+      const a = document.createElement('a'); a.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Demande de contact') + '&body=' + encodeURIComponent(body);
+      a.textContent = 'Préparer l\'e-mail avec ces informations'; cfmsg.appendChild(a);
+    }
+    return;
+  }
   $('#cfbtn').disabled = true; say('Envoi en cours…', '');
   try {
     const r = await fetch(CONTACT.formEndpoint, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },

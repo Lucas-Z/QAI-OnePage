@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QAI · Tests de non-régression par agents IA</title>
+<meta name="claude:search" content="Site vitrine d'une page pour une offre de tests de non-régression automatisés par agents IA. Le visiteur découvre le problème, la méthode, les offres et le profil, joue une démo où il introduit un bug dans une mini-boutique simulée puis lance l'agent qui rejoue dix scénarios et produit un rapport, et peut laisser ses coordonnées dans un formulaire de contact. Style sombre, net et légèrement futuriste, façon console de contrôle.">
+<meta name="description" content="Des agents IA rejouent vos parcours critiques chaque jour et vous envoient un rapport clair. Audit, déploiement, abonnement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : calme, précis, confiant ; un consultant QA qui montre au lieu de promettre.
+   IDEA   : une console de contrôle qualité : la page se comporte comme une exécution de tests.
+   PICTURE: en tête, un rapport d'exécution qui se remplit ; au centre, une boutique simulée que l'agent teste en direct.
+   COLOUR : graphite profond, bleu glacier pour ce qui passe et pour l'action, orange signal pour ce qui casse.
+   TYPE   : Space Grotesk pour les titres, Inter pour le texte, JetBrains Mono pour le journal de l'agent seulement.
+   LAYOUT : bandes pleine largeur, contenu ≤ 1200px, démo en deux volets qui s'empilent sous 900px. */
+:root{color-scheme:dark;--bg:#0d0f13;--bg2:#11141a;--sf:#161a22;--sf2:#1c212b;--ln:#262c38;--ink:#e9edf4;--mu:#9aa4b5;--ac:#7fb2ff;--ac2:#4f8df5;--ko:#ff8a3d;--ok:#7fb2ff;--r:14px;--max:1200px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:20px;line-height:1.25}
+p{margin:0}a{color:var(--ac)}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding:clamp(56px,8vw,110px) max(5vw,18px);position:relative}
+.alt{background:var(--bg2);border-block:1px solid var(--ln)}
+.lab{color:var(--ac);font-weight:500;font-size:15px;margin-bottom:14px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mu);max-width:60ch;margin-top:18px}
+.mu{color:var(--mu)}
+.todo{background:rgba(255,138,61,.12);outline:1px dashed var(--ko);border-radius:4px;padding:0 4px;color:#ffd2b3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:500 16px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{border-color:var(--ac)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#0b1220}
+.btn.pri:hover{background:#a3c8ff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(13,15,19,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);max-width:calc(var(--max) + 10vw)}
+.logo{display:flex;align-items:center;gap:10px;font:600 19px "Space Grotesk";color:var(--ink);text-decoration:none}
+.logo svg{width:28px;height:28px}
+.nav nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{color:var(--mu);text-decoration:none;font-size:15px}.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+/* hero */
+.hero{overflow:hidden;padding-top:clamp(48px,7vw,96px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 30%,rgba(79,141,245,.20),transparent 70%),linear-gradient(var(--ln) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/48px 48px;opacity:.55;mask-image:linear-gradient(#000 40%,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;color:var(--mu);font-size:15px}
+.facts b{display:block;color:var(--ink);font:500 22px "Space Grotesk"}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* hero run board */
+.board{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-radius:20px;padding:22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.board-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--ln)}
+.board-h b{font:500 17px "Space Grotesk"}.board-h span{color:var(--mu);font-size:13px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px;opacity:1;animation:in .5s both}
+.row:last-of-type{border:0}
+.row i{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 12px var(--ok)}
+.row.ko i{background:var(--ko);box-shadow:0 0 12px var(--ko)}
+.row em{margin-left:auto;font-style:normal;font-size:13px;color:var(--ok);white-space:nowrap}
+.row.ko em{color:var(--ko)}
+.note{margin-top:10px;padding:12px 14px;border-radius:10px;background:rgba(255,138,61,.1);border:1px solid rgba(255,138,61,.35);font-size:14px;color:#ffd9bf;animation:in .5s both}
+.board small{display:block;margin-top:12px;color:var(--mu);font-size:13px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+/* problem */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:26px}
+.card p{color:var(--mu);margin-top:10px}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+/* demo */
+.demo-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.ctrl{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.ctrl h3{font-size:16px;margin-bottom:10px;font-family:Inter;font-weight:600}
+.bugs{display:flex;gap:10px;flex-wrap:wrap}
+.tg{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:15px Inter;cursor:pointer;text-align:left}
+.tg::before{content:"";width:30px;height:18px;border-radius:9px;background:var(--ln);flex:none;transition:.2s;box-shadow:inset 0 0 0 2px var(--ln)}
+.tg[aria-pressed=true]{border-color:var(--ko);background:rgba(255,138,61,.08)}
+.tg[aria-pressed=true]::before{background:var(--ko);box-shadow:inset 13px 0 0 2px var(--ko),inset 0 0 0 2px var(--ko),inset -12px 0 0 2px #fff}
+.tg.my{border-style:dashed}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:760px){.ctrl{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;margin-top:18px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.win{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--sf2);font-size:13px;color:var(--mu)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--ln)}
+.url{flex:1;background:var(--bg);border-radius:6px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"JetBrains Mono",monospace;font-size:12px}
+.mode{white-space:nowrap}.mode.run{color:var(--ac)}
+/* simulated shop: light theme on purpose, like a client site */
+#shop{background:#faf7f2;color:#2a2320;height:470px;overflow:auto;font:14px/1.5 Inter,sans-serif;position:relative}
+#shop[inert]{cursor:progress}
+.sh{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#fff;border-bottom:1px solid #ebe3d9;position:sticky;top:0;z-index:2;flex-wrap:wrap}
+.sh b{font:600 16px "Space Grotesk";color:#7a3e1d;cursor:pointer}
+.sh>span{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+.sh a{color:#2a2320;text-decoration:none;cursor:pointer}
+.sb{padding:18px}
+.sb h4{font:600 20px "Space Grotesk";margin:0 0 12px}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc{background:#fff;border:1px solid #ebe3d9;border-radius:10px;padding:12px;cursor:pointer}
+.pc .ph{height:54px;border-radius:6px;margin-bottom:8px}
+.pc strong{display:block;font-weight:500}
+.sbtn{display:inline-block;background:#7a3e1d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:500 14px Inter;cursor:pointer;margin-top:10px}
+.sbtn.gh{background:#fff;color:#7a3e1d;border:1px solid #d9c8b8}
+.msg{margin-top:10px;color:#2d6a3e;font-weight:500}
+.err{color:#b3261e;font-size:13px;min-height:0}
+.st{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+.st td{padding:8px 10px;border-bottom:1px solid #f0e8de}
+.st td:last-child,.tot td:last-child{text-align:right;white-space:nowrap}
+.st input{width:52px;padding:4px;font:14px Inter}
+.tot{width:100%;margin-top:10px}.tot td{padding:4px 10px}.tot tr:last-child td{font-weight:600;font-size:16px}
+.fm{display:grid;gap:8px;max-width:380px}
+.fm label{display:grid;gap:2px;font-size:13px}
+.fm input,.st input,.sb select{border:1px solid #d9c8b8;border-radius:6px;padding:7px 9px;font:14px Inter;background:#fff;color:#2a2320}
+.aim{outline:3px solid #4f8df5!important;outline-offset:2px;box-shadow:0 0 0 8px rgba(79,141,245,.25)!important;transition:outline .1s}
+/* console */
+.con{display:flex;flex-direction:column;min-height:0}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:12px;border-bottom:1px solid var(--ln)}
+.sc span{font:500 12px "JetBrains Mono",monospace;text-align:center;padding:6px 0;border-radius:6px;background:var(--bg);color:var(--mu);border:1px solid var(--ln)}
+.sc .run{border-color:var(--ac);color:var(--ac)}
+.sc .ok{background:rgba(127,178,255,.14);color:var(--ok);border-color:transparent}
+.sc .ko{background:rgba(255,138,61,.16);color:var(--ko);border-color:transparent}
+#log{flex:none;height:417px;overflow:auto;padding:12px 14px;font:12.5px/1.65 "JetBrains Mono",monospace;color:#c4ccd9}
+#log div{white-space:pre-wrap;word-break:break-word}
+#log .t{color:var(--ink);margin-top:8px}#log .ok{color:var(--ok)}#log .ko{color:var(--ko)}#log .d{color:#6f7a8c}
+/* report */
+#report{margin-top:18px}
+.rep{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:clamp(18px,3vw,30px);animation:in .5s both}
+.rep-h{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
+.kpis{display:flex;gap:32px;flex-wrap:wrap}
+.kpis b{display:block;font:500 34px "Space Grotesk";line-height:1}
+.kpis span{color:var(--mu);font-size:14px}
+.k-ok b{color:var(--ok)}.k-ko b{color:var(--ko)}
+.ana{margin-top:22px;padding:18px;border-radius:12px;background:var(--bg);border:1px solid var(--ln)}
+.ana h3{font-size:17px;margin-bottom:8px}
+.ana small{display:block;margin-top:10px;color:var(--mu);font-size:13px}
+.fails{display:grid;gap:14px;margin-top:18px}
+.fail{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;padding:16px;border:1px solid rgba(255,138,61,.35);border-radius:12px;background:rgba(255,138,61,.05)}
+.fail h4{margin:0 0 8px;font:500 17px "Space Grotesk"}
+.fail dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+.fail dt{color:var(--mu)}.fail dd{margin:0}
+.shot{height:170px;overflow:hidden;border-radius:8px;border:1px solid var(--ln);position:relative;background:#faf7f2}
+.shot>div{transform:scale(.5);transform-origin:0 0;width:200%;pointer-events:none;color:#2a2320;font:14px/1.5 Inter}
+.shot::after{content:"Capture";position:absolute;right:6px;bottom:6px;background:rgba(13,15,19,.8);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px}
+@media(max-width:700px){.fail{grid-template-columns:minmax(0,1fr)}}
+.disc{margin-top:14px;color:var(--mu);font-size:14px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px;position:relative}
+.steps::before{content:"";position:absolute;top:21px;left:22px;right:22px;height:1px;background:linear-gradient(90deg,var(--ac),var(--ln))}
+.step{position:relative}
+.step .pt{width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--ac);display:grid;place-items:center;margin-bottom:18px}
+.step .pt svg{width:20px;height:20px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step p{color:var(--mu);margin-top:8px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* offers */
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;align-items:stretch}
+.of{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.of.hi{border-color:var(--ac);background:linear-gradient(180deg,rgba(127,178,255,.10),var(--sf) 60%)}
+.of .nm{color:var(--mu);font-weight:500}
+.of .pr{font:500 clamp(34px,3.4vw,42px) "Space Grotesk";margin:10px 0 4px;white-space:nowrap}
+.of .pr span{font-size:16px;color:var(--mu)}
+.of ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mu)}
+.of li{padding-left:24px;position:relative}
+.of li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(-45deg)}
+.of .tag{align-self:flex-start;font-size:13px;color:#0b1220;background:var(--ac);padding:2px 10px;border-radius:99px;margin-bottom:12px}
+@media(max-width:860px){.offers{grid-template-columns:minmax(0,1fr)}}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.who span{border:1px solid var(--ln);border-radius:99px;padding:8px 16px;color:var(--mu);font-size:15px}
+/* profile */
+.prof{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.cred{display:grid;gap:14px}
+.cred div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border:1px solid var(--ln);border-radius:var(--r);background:var(--sf)}
+.cred b{font:500 22px "Space Grotesk";color:var(--ac)}
+.cred p{color:var(--mu)}.cred strong{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+@media(max-width:860px){.prof{grid-template-columns:minmax(0,1fr)}}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+.coords{margin-top:30px;display:grid;gap:12px;font-size:16px}
+.coords span{color:var(--mu);display:inline-block;width:92px}
+form.cf{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cf .full{grid-column:1/-1}
+@media(max-width:560px){form.cf{grid-template-columns:minmax(0,1fr)}}
+.cf label{display:grid;gap:6px;font-size:14px;color:var(--mu)}
+.cf input,.cf textarea{width:100%;font:16px Inter;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;min-height:48px}
+.cf textarea{min-height:110px;resize:vertical}
+.cf input:focus,.cf textarea:focus{border-color:var(--ac);outline:none;box-shadow:0 0 0 3px rgba(127,178,255,.2)}
+.cf .chk{display:flex;gap:10px;align-items:flex-start;color:var(--mu);font-size:14px}
+.cf .chk input{width:20px;min-height:20px;height:20px;margin-top:2px;accent-color:var(--ac)}
+.cf .hint{font-size:13px;color:var(--mu)}
+#cfmsg{font-size:15px}#cfmsg.bad{color:var(--ko)}#cfmsg.good{color:var(--ok)}
+.cf [aria-invalid=true]{border-color:var(--ko)}
+footer{padding:36px max(5vw,18px);border-top:1px solid var(--ln);color:var(--mu);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer details{max-width:620px}footer summary{cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#haut" aria-label="QAI, retour en haut">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#161a22" stroke="#7fb2ff"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#7fb2ff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    QAI
+  </a>
+  <nav aria-label="Sections">
+    <a href="#probleme">Le problème</a><a href="#demo">Démo</a><a href="#methode">Méthode</a><a href="#offres">Offres</a><a href="#profil">Profil</a>
+  </nav>
+  <a class="btn pri" href="#contact">Prendre contact</a>
+</div></header>
+
+<main id="haut">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="lab">Tests de non-régression par agents IA</p>
+      <h1>Vos parcours critiques vérifiés automatiquement, chaque jour.</h1>
+      <p class="lead">Des agents IA rejouent vos scénarios de test dans un vrai navigateur et vous envoient un rapport clair, lisible sans être développeur.</p>
+      <div class="cta">
+        <a class="btn pri" href="#demo">Essayer la démo</a>
+        <a class="btn" href="#contact">Parler de mon site</a>
+      </div>
+      <div class="facts">
+        <div><b>Quotidien</b>ou hebdomadaire</div>
+        <div><b>En français</b>scénarios et rapports</div>
+        <div><b>Claude + Playwright</b>dans un vrai navigateur</div>
+      </div>
+    </div>
+    <div class="board" role="img" aria-label="Exemple fictif de rapport : quatre parcours réussis, le paiement par carte en échec">
+      <div class="board-h"><b>Rapport de non-régression</b><span>Exécution de 06:00</span></div>
+      <div class="row" style="animation-delay:.2s"><i></i>Création de compte<em>Réussi</em></div>
+      <div class="row" style="animation-delay:.45s"><i></i>Recherche d'un produit<em>Réussi</em></div>
+      <div class="row" style="animation-delay:.7s"><i></i>Ajout au panier<em>Réussi</em></div>
+      <div class="row ko" style="animation-delay:.95s"><i></i>Paiement par carte<em>Échec</em></div>
+      <div class="row" style="animation-delay:1.2s"><i></i>Espace client<em>Réussi</em></div>
+      <p class="note" style="animation-delay:1.45s">Paiement : le bouton « Valider » ne répond plus depuis la dernière mise en production. Capture d'écran jointe.</p>
+      <small>Exemple fictif, pour illustrer le format du rapport.</small>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="probleme">
+  <div class="wrap">
+    <p class="lab">Le problème</p>
+    <h2>Chaque mise en production peut casser ce qui marchait hier.</h2>
+    <div class="grid3">
+      <div class="card"><h3>Un correctif, un effet de bord</h3><p>Une évolution sur la fiche produit casse le paiement, et personne ne l'a revérifié.</p></div>
+      <div class="card"><h3>Ce sont vos clients qui le voient</h3><p>Le bug est découvert par un utilisateur, un ticket au support ou une vente perdue.</p></div>
+      <div class="card"><h3>Faute de temps, on saute les tests</h3><p>Rejouer les mêmes parcours à la main prend des heures, et les scripts classiques cassent au moindre changement d'écran.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demo">
+  <div class="wrap">
+    <div class="demo-top">
+      <div>
+        <p class="lab">Démo interactive</p>
+        <h2>Cassez la boutique. L'agent trouve le bug.</h2>
+        <p class="lead">Introduisez une régression dans cette petite boutique, puis lancez l'agent : il rejoue dix scénarios de test sous vos yeux et vous remet son rapport.</p>
+      </div>
+    </div>
+
+    <div class="ctrl">
+      <div>
+        <h3>1. Livrez une version avec un bug (ou pas)</h3>
+        <div class="bugs" id="bugs">
+          <button class="tg" type="button" data-bug="totalPanier" aria-pressed="false">Le total du panier ignore les quantités</button>
+          <button class="tg" type="button" data-bug="validationEmail" aria-pressed="false">Un e-mail mal formé est accepté</button>
+          <button class="tg" type="button" data-bug="connexion" aria-pressed="false">La connexion au compte échoue</button>
+          <button class="tg my" type="button" id="mystery" aria-pressed="false">Version mystère</button>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn" type="button" id="reset">Réinitialiser</button>
+        <button class="btn pri" type="button" id="run">2. Lancer l'agent IA</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="win">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="url">boutique-demo.test/</span><span class="mode" id="mode">Vous pouvez cliquer</span></div>
+        <div id="shop" aria-label="Boutique de démonstration simulée"></div>
+      </div>
+      <div class="win con">
+        <div class="bar"><span>Agent de test · journal d'exécution</span><span class="mode" id="timer" style="margin-left:auto">prêt</span></div>
+        <div class="sc" id="sc"></div>
+        <div id="log" aria-live="polite"><div class="d">L'agent attend votre signal. Activez un bug à gauche, ou lancez-le sur la version saine.</div></div>
+      </div>
+    </div>
+    <div id="report"></div>
+    <p class="disc">Démo simulée dans votre navigateur, avec une boutique fictive. Dans l'offre réelle, l'agent pilote un vrai navigateur (Playwright) sur votre site, à la fréquence convenue.</p>
+  </div>
+</section>
+
+<section class="band alt" id="methode">
+  <div class="wrap">
+    <p class="lab">Comment ça marche</p>
+    <h2>Du parcours métier au rapport, en quatre étapes.</h2>
+    <div class="steps">
+      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Cibler</h3><p>On identifie ensemble les parcours qui ne doivent jamais casser : inscription, commande, paiement, réservation.</p></div>
+      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg></div><h3>Rédiger</h3><p>Chaque parcours devient un scénario en français, avec ses étapes et ses résultats attendus.</p></div>
+      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div><h3>Exécuter</h3><p>Les agents rejouent les scénarios dans un navigateur, chaque jour ou chaque semaine.</p></div>
+      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Rapporter</h3><p>Vous recevez ce qui passe, ce qui casse, et la capture d'écran de l'erreur, par e-mail ou dans l'outil de votre équipe.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="offres">
+  <div class="wrap">
+    <p class="lab">Les offres</p>
+    <h2>Trois étapes, un prix clair à chaque fois.</h2>
+    <div class="offers">
+      <div class="of"><p class="nm">Audit</p><p class="pr">2 000 € <span>HT</span></p><p class="mu">Pour savoir quoi tester, et pourquoi.</p>
+        <ul><li>Analyse de vos parcours critiques</li><li>Choix des scénarios prioritaires</li><li>Stratégie de test écrite et partagée</li></ul></div>
+      <div class="of"><p class="nm">Déploiement</p><p class="pr">4 000 € <span>HT</span></p><p class="mu">Pour avoir des tests qui tournent.</p>
+        <ul><li>Rédaction des scénarios</li><li>Mise en place des agents et du rapport</li><li>Premières exécutions commentées</li></ul></div>
+      <div class="of hi"><span class="tag">Le cœur de l'offre</span><p class="nm">Abonnement</p><p class="pr">600 € <span>HT / mois</span></p><p class="mu">Pour que les tests restent à jour.</p>
+        <ul><li>Exécution quotidienne ou hebdomadaire</li><li>Rapports et alertes en cas d'échec</li><li>Maintenance des scénarios quand votre site évolue</li></ul></div>
+    </div>
+    <p class="disc">Tarifs de départ, ajustés au nombre de parcours et à la fréquence d'exécution.</p>
+    <div class="who" aria-label="Pour qui">
+      <span>Sites e-commerce</span><span>Éditeurs de logiciels</span><span>PME avec un outil en ligne</span><span>Équipes qui livrent souvent, sans QA dédiée</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="profil">
+  <div class="wrap prof">
+    <div>
+      <p class="lab">Qui suis-je</p>
+      <h2>L'IA exécute. La stratégie de test, c'est mon métier.</h2>
+      <p class="lead">Je suis Lucas <span class="todo">[Nom]</span>, consultant QA. Beaucoup savent brancher un outil d'IA ; mon travail est de savoir quoi tester, dans quel ordre, et pourquoi.</p>
+    </div>
+    <div class="cred">
+      <div><b>QA</b><p><strong>Plusieurs années de tests</strong>Consultant IT, notamment chez Accenture : stratégie de test, recette, non-régression.</p></div>
+      <div><b>PSPO</b><p><strong>Un regard produit</strong>Product Owner certifié : je priorise ce qui compte pour votre activité, pas ce qui est facile à tester.</p></div>
+      <div><b>IA</b><p><strong>Un coût maîtrisé</strong>Les agents font le travail répétitif, ce qui rend un suivi régulier accessible à une PME.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap ct">
+    <div>
+      <p class="lab">Contact</p>
+      <h2>Parlons de vos parcours critiques.</h2>
+      <p class="lead">Un premier échange de 30 minutes pour identifier ce qui mérite d'être surveillé chez vous. Sans engagement.</p>
+      <div class="coords">
+        <div><span>E-mail</span><a id="c-mail" class="todo" href="#contact">[votre adresse e-mail]</a></div>
+        <div><span>Téléphone</span><a id="c-tel" class="todo" href="#contact">[votre numéro]</a></div>
+        <div><span>LinkedIn</span><span class="todo" style="width:auto">[lien du profil LinkedIn]</span></div>
+      </div>
+    </div>
+    <form class="cf" id="cf" novalidate>
+      <label>Nom et prénom *<input name="nom" autocomplete="name" required></label>
+      <label>Entreprise<input name="entreprise" autocomplete="organization"></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email"></label>
+      <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <p class="hint full">Indiquez au moins un moyen de vous joindre : e-mail ou téléphone.</p>
+      <label class="full">Votre site et ce que vous aimeriez vérifier<textarea name="message" placeholder="Ex. : notre tunnel de commande, la création de compte…"></textarea></label>
+      <label class="chk full"><input type="checkbox" name="rgpd" required>J'accepte que ces informations servent uniquement à me recontacter au sujet de ma demande.</label>
+      <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <button class="btn pri" type="submit" id="cfbtn">Être recontacté</button>
+        <p id="cfmsg" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>QAI · Lucas <span class="todo">[Nom]</span> · Tests de non-régression par agents IA</p>
+  <details><summary>Mentions légales</summary>
+    <p style="margin-top:8px">Éditeur : Lucas <span class="todo">[Nom]</span>, entrepreneur individuel, SIRET <span class="todo">[à compléter]</span>, <span class="todo">[adresse]</span>. Hébergement : <span class="todo">[nom et adresse de l'hébergeur]</span>. Les données du formulaire servent uniquement à vous recontacter et ne sont pas cédées à des tiers.</p>
+  </details>
+</div></footer>
+
+<script>
+{
+/* ================= À COMPLÉTER PAR LUCAS =================
+   email / telephone : vos coordonnées affichées sur le site.
+   formEndpoint      : l'adresse du service de formulaire (ex. Formspree : https://formspree.io/f/XXXXXXX).
+   Tant que formEndpoint est vide, le formulaire n'envoie rien et le dit. */
+const CONTACT = { email: '', telephone: '', formEndpoint: '' };
+
+/* ---------- coordonnées ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+if (CONTACT.email) { const a = $('#c-mail'); a.textContent = CONTACT.email; a.href = 'mailto:' + CONTACT.email; a.classList.remove('todo'); }
+if (CONTACT.telephone) { const a = $('#c-tel'); a.textContent = CONTACT.telephone; a.href = 'tel:' + CONTACT.telephone.replace(/\s/g, ''); a.classList.remove('todo'); }
+
+/* ---------- formulaire de contact ---------- */
+const cf = $('#cf'), cfmsg = $('#cfmsg');
+cf.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = cf.elements, say = (t, c) => { cfmsg.textContent = t; cfmsg.className = c; };
+  for (const el of cf.querySelectorAll('[aria-invalid]')) el.removeAttribute('aria-invalid');
+  const bad = [];
+  if (!f.nom.value.trim()) bad.push(f.nom);
+  const mail = f.email.value.trim(), tel = f.telephone.value.trim();
+  if (!mail && !tel) bad.push(f.email, f.telephone);
+  if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) bad.push(f.email);
+  if (tel && !/^[+\d][\d\s.\-()]{7,}$/.test(tel)) bad.push(f.telephone);
+  if (bad.length) { bad.forEach(el => el.setAttribute('aria-invalid', 'true')); bad[0].focus(); return say('Merci d\'indiquer votre nom et un e-mail ou un téléphone valide.', 'bad'); }
+  if (!f.rgpd.checked) { f.rgpd.focus(); return say('Merci de cocher la case d\'accord pour être recontacté.', 'bad'); }
+  if (!CONTACT.formEndpoint) return say('Le formulaire n\'est pas encore branché : votre message n\'a pas été envoyé.' + (CONTACT.email ? ' Écrivez directement à ' + CONTACT.email + '.' : ''), 'bad');
+  $('#cfbtn').disabled = true; say('Envoi en cours…', '');
+  try {
+    const r = await fetch(CONTACT.formEndpoint, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nom: f.nom.value, entreprise: f.entreprise.value, email: mail, telephone: tel, message: f.message.value }) });
+    if (!r.ok) throw new Error(r.status);
+    cf.reset(); say('Merci, votre demande est bien envoyée. Je vous recontacte sous 48 h ouvrées.', 'good');
+  } catch (err) {
+    say('L\'envoi a échoué. Réessayez dans un instant' + (CONTACT.email ? ' ou écrivez à ' + CONTACT.email : '') + '.', 'bad');
+  } finally { $('#cfbtn').disabled = false; }
+});
+
+/* ================= BOUTIQUE SIMULÉE ================= */
+const P = [
+  { id: 1, nom: 'Mug en céramique', prix: 12.90, c: '#c9d6df', d: 'Mug émaillé de 30 cl, fabriqué en France.' },
+  { id: 2, nom: 'Carnet A5 ligné', prix: 8.50, c: '#e7c9a9', d: 'Couverture en carton recyclé, 96 pages.' },
+  { id: 3, nom: 'Tote bag en coton bio', prix: 15.00, c: '#d8d1bd', d: 'Grand sac en coton bio, anses longues.' },
+  { id: 4, nom: 'Bougie parfumée', prix: 19.90, c: '#e9b8a6', d: 'Cire végétale, parfum figue, 40 h de combustion.' },
+  { id: 5, nom: 'Plaid en laine', prix: 49.00, c: '#b9a48f', d: 'Plaid tissé en laine des Pyrénées, 130 × 170 cm.' },
+  { id: 6, nom: 'Lot de 3 stylos', prix: 6.90, c: '#a9c2b0', d: 'Stylos à bille rechargeables, encre bleue.' }
+];
+const prod = id => P.find(p => p.id === id);
+const eur = n => n.toFixed(2).replace('.', ',') + ' €';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const BUGS = { totalPanier: false, validationEmail: false, connexion: false };
+let S;
+const fresh = () => ({ page: 'catalogue', pid: 0, cart: [], user: null, msg: '', errs: {}, gmsg: '', form: {}, cmd: '', lerr: '' });
+S = fresh();
+const count = () => S.cart.reduce((a, l) => a + l.q, 0);
+const lineTot = l => BUGS.totalPanier ? prod(l.id).prix : prod(l.id).prix * l.q; // bug volontaire : quantité ignorée
+const sub = () => Math.round(S.cart.reduce((a, l) => a + lineTot(l), 0) * 100) / 100;
+const ship = () => S.cart.length && sub() < 50 ? 4.90 : 0;
+const URLS = { catalogue: '', produit: 'produit?id=', panier: 'panier', commande: 'commande', confirmation: 'confirmation', connexion: 'connexion', compte: 'compte' };
+
+const shop = $('#shop');
+function render() {
+  $('#url').textContent = 'boutique-demo.test/' + URLS[S.page] + (S.page === 'produit' ? S.pid : '');
+  const head = `<div class="sh"><b data-act="go:catalogue">La Petite Boutique</b><span>
+    <a data-act="go:catalogue">Catalogue</a>
+    ${S.user ? `<a data-act="go:compte" data-t="bonjour">Bonjour ${esc(S.user)}</a>` : '<a data-act="go:connexion" data-t="login-link">Se connecter</a>'}
+    <a data-act="go:panier">Panier (<span data-t="compteur">${count()}</span>)</a></span></div>`;
+  let b = '';
+  if (S.page === 'catalogue') {
+    b = `<h4>Notre catalogue</h4><div class="pg">${P.map(p => `<div class="pc" data-t="card" data-act="produit:${p.id}"><div class="ph" style="background:${p.c}"></div><strong>${p.nom}</strong><span data-t="prix-${p.id}">${eur(p.prix)}</span></div>`).join('')}</div>`;
+  } else if (S.page === 'produit') {
+    const p = prod(S.pid);
+    b = `<div class="ph" style="background:${p.c};height:90px;border-radius:10px;margin-bottom:12px"></div><h4 data-t="pnom">${p.nom}</h4><p data-t="pprix" style="font-size:18px;font-weight:600">${eur(p.prix)}</p><p style="color:#6b5d55">${p.d}</p>
+      <label style="display:block;margin-top:10px">Quantité <select data-t="qte">${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></label>
+      <button class="sbtn" data-act="add" data-t="ajouter">Ajouter au panier</button>${S.msg ? `<p class="msg" data-t="msg">${S.msg}</p>` : ''}`;
+  } else if (S.page === 'panier') {
+    if (!S.cart.length) b = `<h4>Votre panier</h4><p data-t="vide">Votre panier est vide.</p><button class="sbtn gh" data-act="go:catalogue">Voir le catalogue</button>`;
+    else {
+      const rest = 50 - sub();
+      b = `<h4>Votre panier</h4><table class="st">${S.cart.map(l => `<tr><td>${prod(l.id).nom}</td><td><input type="number" min="1" value="${l.q}" data-chg="${l.id}" data-t="q-${l.id}" aria-label="Quantité"></td><td data-t="ligne-${l.id}">${eur(lineTot(l))}</td><td><a data-act="del:${l.id}" data-t="sup-${l.id}" style="color:#b3261e;cursor:pointer">Supprimer</a></td></tr>`).join('')}</table>
+      <table class="tot"><tr><td>Sous-total</td><td data-t="sous-total">${eur(sub())}</td></tr><tr><td>Livraison</td><td data-t="livraison">${ship() ? eur(ship()) : 'Offerte'}</td></tr><tr><td>Total</td><td data-t="total">${eur(sub() + ship())}</td></tr></table>
+      ${rest > 0 ? `<p style="color:#6b5d55;font-size:13px" data-t="franco">Plus que ${eur(rest)} pour profiter de la livraison offerte.</p>` : ''}
+      <button class="sbtn" data-act="go:commande" data-t="commander">Passer la commande</button>`;
+    }
+  } else if (S.page === 'commande') {
+    const F = [['nom', 'Nom complet'], ['email', 'E-mail'], ['adresse', 'Adresse'], ['cp', 'Code postal'], ['ville', 'Ville']];
+    b = `<h4>Commande</h4><p>Montant à régler : <b data-t="montant">${eur(sub() + ship())}</b></p>${S.gmsg ? `<p class="err" data-t="gmsg" style="font-size:14px;margin:8px 0">${S.gmsg}</p>` : ''}
+      <div class="fm" style="margin-top:10px">${F.map(([k, l]) => `<label>${l}<input data-f="${k}" data-t="f-${k}" value="${esc(S.form[k] || '')}">${S.errs[k] ? `<span class="err" data-t="err-${k}">${S.errs[k]}</span>` : ''}</label>`).join('')}</div>
+      <button class="sbtn" data-act="valider" data-t="valider">Valider la commande</button>`;
+  } else if (S.page === 'confirmation') {
+    b = `<h4>Merci !</h4><p data-t="conf">Votre commande ${S.cmd} est confirmée</p><button class="sbtn gh" data-act="go:catalogue">Continuer mes achats</button>`;
+  } else if (S.page === 'connexion') {
+    b = `<h4>Connexion</h4><p style="color:#6b5d55;font-size:13px">Compte de test : demo@boutique.test / Demo1234!</p><div class="fm" style="margin-top:10px"><label>E-mail<input data-t="l-email" value="${esc(S.form.lemail || '')}"></label><label>Mot de passe<input type="password" data-t="l-mdp"></label></div>
+      ${S.lerr ? `<p class="err" data-t="lerr" style="margin-top:8px">${S.lerr}</p>` : ''}<button class="sbtn" data-act="login" data-t="connecter">Se connecter</button>`;
+  } else if (S.page === 'compte') {
+    b = S.user ? `<h4 data-t="bienvenue">Bienvenue ${esc(S.user)}</h4><p>Vos commandes et vos informations.</p><button class="sbtn gh" data-act="logout" data-t="deconnexion">Se déconnecter</button>` : '<p>Connectez-vous pour accéder à votre compte.</p>';
+  }
+  shop.innerHTML = head + `<div class="sb">${b}</div>`;
+}
+const T = t => shop.querySelector(`[data-t="${t}"]`);
+function act(a) {
+  const [k, v] = a.split(':');
+  if (k === 'go') { S.page = v; S.msg = ''; S.errs = {}; S.gmsg = ''; S.lerr = ''; }
+  else if (k === 'produit') { S.page = 'produit'; S.pid = +v; S.msg = ''; }
+  else if (k === 'add') {
+    const q = +T('qte').value, l = S.cart.find(x => x.id === S.pid);
+    l ? l.q += q : S.cart.push({ id: S.pid, q }); S.msg = 'Produit ajouté au panier.';
+  }
+  else if (k === 'del') S.cart = S.cart.filter(l => l.id !== +v);
+  else if (k === 'valider') {
+    const f = {}; shop.querySelectorAll('[data-f]').forEach(i => f[i.dataset.f] = i.value.trim()); S.form = f;
+    const e = {};
+    if (!f.nom) e.nom = 'Ce champ est obligatoire.';
+    if (!f.email) e.email = 'Ce champ est obligatoire.';
+    else if (!BUGS.validationEmail && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.email)) e.email = 'L\'adresse e-mail n\'est pas valide.'; // bug volontaire : contrôle sauté
+    if (!f.adresse) e.adresse = 'Ce champ est obligatoire.';
+    if (!f.cp) e.cp = 'Ce champ est obligatoire.'; else if (!/^\d{5}$/.test(f.cp)) e.cp = 'Le code postal doit contenir 5 chiffres.';
+    if (!f.ville) e.ville = 'Ce champ est obligatoire.';
+    S.errs = e;
+    if (Object.keys(e).length) S.gmsg = 'Merci de corriger les champs en rouge.';
+    else { S.cmd = 'CMD-' + String(Math.floor(100000 + Math.random() * 899999)); S.cart = []; S.form = {}; S.gmsg = ''; S.page = 'confirmation'; }
+  }
+  else if (k === 'login') {
+    const em = T('l-email').value.trim(); let pw = T('l-mdp').value;
+    if (BUGS.connexion) pw = pw.toLowerCase(); // bug volontaire : mot de passe mis en minuscules
+    S.form.lemail = em;
+    if (em === 'demo@boutique.test' && pw === 'Demo1234!') { S.user = 'Camille'; S.lerr = ''; S.page = 'compte'; }
+    else S.lerr = 'Adresse e-mail ou mot de passe incorrect.';
+  }
+  else if (k === 'logout') { S.user = null; S.page = 'catalogue'; }
+  render();
+}
+shop.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el) act(el.dataset.act); });
+shop.addEventListener('change', e => {
+  const el = e.target.closest('[data-chg]'); if (!el) return;
+  const l = S.cart.find(x => x.id === +el.dataset.chg); l.q = Math.max(1, +el.value || 1); render();
+});
+render();
+
+/* ================= AGENT DE TEST (simulé) ================= */
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const logEl = $('#log'), sc = $('#sc');
+const log = (t, c = '') => { const d = document.createElement('div'); d.className = c; d.textContent = t; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; };
+let SPEED = 1;
+class Fail extends Error { constructor(att, obt) { super(att); this.att = att; this.obt = obt; } }
+const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : null;
+async function aim(t) {
+  const el = typeof t === 'string' ? T(t) : t;
+  if (!el) throw new Fail(`l'élément « ${t} » est présent`, 'élément introuvable');
+  el.classList.add('aim'); el.scrollIntoView({ block: 'nearest' });
+  await wait(260 * SPEED); el.classList.remove('aim'); return el;
+}
+const A = {
+  async goto(page, label) { log(`→ ouvrir ${label}`, 'd'); act('go:' + page); await wait(200 * SPEED); },
+  async click(t, label) { log(`→ cliquer sur « ${label} »`, 'd'); const el = await aim(t); el.click(); await wait(220 * SPEED); },
+  async fill(t, v, label) { log(`→ saisir « ${v} » dans ${label}`, 'd'); const el = await aim(t); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); await wait(120 * SPEED); },
+  async expect(t, want, label) {
+    const el = T(t); const got = txt(el);
+    const ok = typeof want === 'function' ? want(got) : got === want;
+    const w = typeof want === 'function' ? label : `${label} = « ${want} »`;
+    if (!ok) { if (el) await aim(el); throw new Fail(w, got === null ? 'élément absent' : `« ${got} »`); }
+    log(`  ✓ ${w}`, 'ok');
+  }
+};
+async function buy(id, q) {
+  act('go:catalogue');
+  log(`→ ouvrir la fiche « ${prod(id).nom} »`, 'd');
+  const card = shop.querySelector(`[data-act="produit:${id}"]`); await aim(card); card.click(); await wait(160 * SPEED);
+  if (q > 1) await A.fill('qte', String(q), 'la quantité');
+  await A.click('ajouter', 'Ajouter au panier');
+}
+const SCN = [
+  { id: 'NR-01', p: 'P1', t: 'Le catalogue affiche tous les produits', run: async () => {
+    await A.goto('catalogue', "la page d'accueil");
+    const n = shop.querySelectorAll('[data-t="card"]').length;
+    if (n !== 6) throw new Fail('6 produits affichés', `${n} produits`); log('  ✓ 6 produits affichés', 'ok');
+    await A.expect('prix-1', '12,90 €', 'prix du mug');
+  } },
+  { id: 'NR-02', p: 'P2', t: 'La fiche produit affiche le détail', run: async () => {
+    await A.goto('catalogue', "la page d'accueil");
+    log('→ cliquer sur « Bougie parfumée »', 'd'); const c = shop.querySelector('[data-act="produit:4"]'); await aim(c); c.click(); await wait(150 * SPEED);
+    await A.expect('pnom', 'Bougie parfumée', 'nom'); await A.expect('pprix', '19,90 €', 'prix'); await A.expect('ajouter', 'Ajouter au panier', 'bouton');
+  } },
+  { id: 'NR-03', p: 'P1', t: "L'ajout au panier met à jour le compteur", run: async () => {
+    S.cart = []; await buy(3, 2); await A.expect('msg', 'Produit ajouté au panier.', 'message'); await A.expect('compteur', '2', 'compteur du panier');
+    await buy(6, 1); await A.expect('compteur', '3', 'compteur du panier');
+  } },
+  { id: 'NR-04', p: 'P1', t: 'Le total du panier tient compte des quantités', run: async () => {
+    S.cart = []; await buy(1, 2); await buy(2, 1); await A.goto('panier', 'le panier');
+    await A.expect('ligne-1', '25,80 €', 'total de la ligne Mug (2 × 12,90 €)'); await A.expect('total', '39,20 €', 'total à payer');
+  } },
+  { id: 'NR-05', p: 'P2', t: 'La livraison devient offerte dès 50 €', run: async () => {
+    S.cart = []; await buy(2, 1); await A.goto('panier', 'le panier'); await A.expect('livraison', '4,90 €', 'livraison');
+    await buy(5, 1); await A.goto('panier', 'le panier'); await A.expect('livraison', 'Offerte', 'livraison'); await A.expect('total', '57,50 €', 'total');
+  } },
+  { id: 'NR-06', p: 'P2', t: 'Modifier une quantité et supprimer un article', run: async () => {
+    S.cart = []; await buy(4, 1); await A.goto('panier', 'le panier'); await A.fill('q-4', '3', 'la quantité');
+    await A.expect('total', '59,70 €', 'total après passage à 3 bougies'); await A.click('sup-4', 'Supprimer');
+    await A.expect('vide', 'Votre panier est vide.', 'message'); await A.expect('compteur', '0', 'compteur');
+  } },
+  { id: 'NR-07', p: 'P1', t: 'La commande refuse les champs vides', run: async () => {
+    S.cart = [{ id: 2, q: 1 }]; await A.goto('commande', 'la page de commande'); await A.click('valider', 'Valider la commande');
+    await A.expect('gmsg', 'Merci de corriger les champs en rouge.', 'message');
+    const n = shop.querySelectorAll('[data-t^="err-"]').length; if (n !== 5) throw new Fail('5 messages d\'erreur', `${n}`); log('  ✓ 5 champs signalés en rouge', 'ok');
+  } },
+  { id: 'NR-08', p: 'P2', t: 'La commande refuse un e-mail ou un code postal mal formés', run: async () => {
+    S.cart = [{ id: 2, q: 1 }]; await A.goto('commande', 'la page de commande');
+    for (const [k, v, l] of [['nom', 'Jeanne Martin', 'Nom'], ['email', 'jeanne.martin@exemple', 'E-mail'], ['adresse', '12 rue des Lilas', 'Adresse'], ['cp', '6900', 'Code postal'], ['ville', 'Lyon', 'Ville']]) await A.fill('f-' + k, v, l);
+    await A.click('valider', 'Valider la commande');
+    await A.expect('err-email', "L'adresse e-mail n'est pas valide.", 'erreur e-mail'); await A.expect('err-cp', 'Le code postal doit contenir 5 chiffres.', 'erreur code postal');
+  } },
+  { id: 'NR-09', p: 'P1', t: "Parcours d'achat complet jusqu'à la confirmation", run: async () => {
+    S.cart = []; await buy(6, 2); await A.goto('panier', 'le panier'); await A.click('commander', 'Passer la commande');
+    await A.expect('montant', '18,70 €', 'montant à régler (13,80 € + 4,90 €)');
+    for (const [k, v, l] of [['nom', 'Jeanne Martin', 'Nom'], ['email', 'jeanne.martin@exemple.test', 'E-mail'], ['adresse', '12 rue des Lilas', 'Adresse'], ['cp', '69003', 'Code postal'], ['ville', 'Lyon', 'Ville']]) await A.fill('f-' + k, v, l);
+    await A.click('valider', 'Valider la commande');
+    await A.expect('conf', g => /^Votre commande CMD-\d{6} est confirmée$/.test(g || ''), 'confirmation « Votre commande CMD-xxxxxx est confirmée »'); await A.expect('compteur', '0', 'panier vidé');
+  } },
+  { id: 'NR-10', p: 'P1', t: 'Connexion au compte de test et déconnexion', run: async () => {
+    await A.goto('connexion', 'la page de connexion'); await A.fill('l-email', 'demo@boutique.test', 'E-mail'); await A.fill('l-mdp', 'mauvais', 'Mot de passe');
+    await A.click('connecter', 'Se connecter'); await A.expect('lerr', 'Adresse e-mail ou mot de passe incorrect.', 'refus du mauvais mot de passe');
+    await A.fill('l-mdp', 'Demo1234!', 'Mot de passe'); await A.click('connecter', 'Se connecter');
+    await A.expect('bienvenue', 'Bienvenue Camille', 'page Mon compte'); await A.click('deconnexion', 'Se déconnecter'); await A.expect('login-link', 'Se connecter', 'lien de connexion');
+  } }
+];
+const CAUSES = {
+  totalPanier: { ids: ['NR-04', 'NR-06', 'NR-09'], txt: "Les échecs pointent vers une même cause : le total d'une ligne du panier ne multiplie plus le prix par la quantité. Le client paie moins que ce qu'il commande. Gravité P1 : à corriger avant toute nouvelle mise en production, puis relancer NR-04, NR-06 et NR-09." },
+  validationEmail: { ids: ['NR-08'], txt: "Le formulaire de commande accepte désormais une adresse e-mail mal formée. La commande passe, mais le client ne recevra jamais sa confirmation. Gravité P2 : le contrôle de format a probablement été retiré lors de la dernière livraison." },
+  connexion: { ids: ['NR-10'], txt: "Le compte de test ne peut plus se connecter avec le bon mot de passe, alors que le message d'erreur s'affiche normalement. Piste : le mot de passe saisi est transformé avant la comparaison (majuscules perdues). Gravité P1 : les clients ne peuvent plus accéder à leur compte." }
+};
+sc.innerHTML = SCN.map(s => `<span data-s="${s.id}" title="${s.t}">${s.id}</span>`).join('');
+
+let running = false, mystery = false;
+const toggles = [...document.querySelectorAll('[data-bug]')];
+const syncT = () => toggles.forEach(b => b.setAttribute('aria-pressed', !mystery && BUGS[b.dataset.bug]));
+toggles.forEach(b => b.addEventListener('click', () => {
+  if (running) return; mystery = false; $('#mystery').setAttribute('aria-pressed', false);
+  BUGS[b.dataset.bug] = !BUGS[b.dataset.bug]; syncT(); S = fresh(); render();
+}));
+$('#mystery').addEventListener('click', () => {
+  if (running) return;
+  for (const k in BUGS) BUGS[k] = false;
+  const ks = Object.keys(BUGS); BUGS[ks[Math.floor(Math.random() * ks.length)]] = true;
+  mystery = true; $('#mystery').setAttribute('aria-pressed', true); syncT(); S = fresh(); render();
+  log('Une version mystère vient d\'être livrée. À l\'agent de trouver ce qui a cassé.', 'd');
+});
+$('#reset').addEventListener('click', () => {
+  if (running) return; for (const k in BUGS) BUGS[k] = false; mystery = false; $('#mystery').setAttribute('aria-pressed', false); syncT();
+  S = fresh(); render(); logEl.innerHTML = '<div class="d">Boutique remise à neuf, aucun bug actif.</div>';
+  sc.querySelectorAll('span').forEach(s => s.className = ''); $('#report').innerHTML = ''; $('#timer').textContent = 'prêt';
+});
+
+$('#run').addEventListener('click', async () => {
+  if (running) return; running = true;
+  const btns = [$('#run'), $('#reset'), ...toggles, $('#mystery')]; btns.forEach(b => b.disabled = true);
+  shop.inert = true; $('#mode').textContent = 'Piloté par l\'agent'; $('#mode').className = 'mode run';
+  logEl.innerHTML = ''; $('#report').innerHTML = ''; sc.querySelectorAll('span').forEach(s => s.className = '');
+  SPEED = matchMedia('(prefers-reduced-motion: reduce)').matches ? .3 : 1;
+  const t0 = performance.now(), tick = setInterval(() => $('#timer').textContent = ((performance.now() - t0) / 1000).toFixed(1).replace(".", ",") + " s", 100);
+  log('Agent de test · 10 scénarios · navigateur simulé', 't');
+  const res = [];
+  S = fresh(); render();
+  for (const s of SCN) {
+    const pill = sc.querySelector(`[data-s="${s.id}"]`); pill.className = 'run';
+    log(`${s.id} · ${s.t}`, 't');
+    try { await s.run(); pill.className = 'ok'; log(`  ${s.id} réussi`, 'ok'); res.push({ s, ok: true }); }
+    catch (e) {
+      const shot = shop.innerHTML;
+      pill.className = 'ko'; log(`  ✗ attendu : ${e.att}`, 'ko'); log(`    obtenu : ${e.obt}`, 'ko'); log(`  ${s.id} en échec, capture enregistrée`, 'ko');
+      res.push({ s, ok: false, att: e.att, obt: e.obt, shot, url: $('#url').textContent });
+    }
+    if (S.user && s.id !== 'NR-10') S.user = null;
+    await wait(200 * SPEED);
+  }
+  clearInterval(tick); const dur = ((performance.now() - t0) / 1000).toFixed(1).replace(".", ",");
+  const ko = res.filter(r => !r.ok);
+  log(`Terminé en ${dur} s : ${res.length - ko.length} réussis, ${ko.length} en échec.`, ko.length ? 'ko' : 'ok');
+  report(res, dur);
+  S = fresh(); render();
+  shop.inert = false; $('#mode').textContent = 'Vous pouvez cliquer'; $('#mode').className = 'mode';
+  btns.forEach(b => b.disabled = false); running = false;
+});
+
+function report(res, dur) {
+  const ko = res.filter(r => !r.ok), failed = ko.map(r => r.s.id);
+  const causes = Object.entries(CAUSES).filter(([, c]) => c.ids.some(i => failed.includes(i)));
+  const reveal = mystery && causes.length ? `<p style="margin-top:10px;color:var(--ko)">Bug de la version mystère : ${esc(toggles.find(b => b.dataset.bug === causes[0][0]).textContent)}.</p>` : '';
+  const ana = ko.length
+    ? causes.map(([, c]) => `<p style="margin-top:6px">${c.txt}</p>`).join('') + reveal
+    : '<p>Les dix parcours se comportent comme attendu. Rien à signaler : cette version peut partir en production.</p>';
+  $('#report').innerHTML = `<div class="rep">
+    <div class="rep-h"><div><h3 style="font-size:24px">Rapport de non-régression</h3><p class="mu" style="margin-top:4px">La Petite Boutique · ${new Date().toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })} · ${dur} s</p></div>
+      <div class="kpis"><div class="k-ok"><b>${res.length - ko.length}</b><span>réussis</span></div><div class="k-ko"><b>${ko.length}</b><span>en échec</span></div><div><b>${res.length}</b><span>scénarios</span></div></div></div>
+    <div class="ana"><h3>Synthèse de l'agent</h3>${ana}<small>Dans l'offre réelle, cette synthèse est rédigée par Claude à partir des résultats et des captures. Ici, elle est pré-écrite pour la démo.</small></div>
+    ${ko.length ? `<div class="fails">${ko.map(r => `<div class="fail"><div><h4>${r.s.id} · ${esc(r.s.t)}</h4><dl><dt>Priorité</dt><dd>${r.s.p}</dd><dt>Page</dt><dd>${esc(r.url)}</dd><dt>Attendu</dt><dd>${esc(r.att)}</dd><dt>Obtenu</dt><dd style="color:var(--ko)">${esc(r.obt)}</dd></dl></div><div class="shot" aria-label="Capture de la boutique au moment de l'échec"><div>${r.shot}</div></div></div>`).join('')}</div>` : ''}
+  </div>`;
+  $('#report').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+}
+}
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ Site d'une seule page, sans dépendance ni build : un seul fichier `index.html` 
 1. Dans le script, en haut : `const CONTACT = { email: '', telephone: '', formEndpoint: '' };`
    - `email`, `telephone` : renseignés (contact@qai.com, 06.83.14.99.36).
    - `formEndpoint` : branché sur Formspree (https://formspree.io/f/mqpbeyeo). Les demandes arrivent dans le tableau de bord Formspree et par e-mail.
-2. Dans le HTML : votre nom de famille (`[Nom]`, 3 endroits), le lien LinkedIn, et les mentions légales du pied de page (SIRET, adresse, hébergeur).
+2. Dans le HTML : les mentions légales du pied de page (SIRET, adresse). Nom et LinkedIn sont renseignés.
 3. « QAI » est un nom de travail (repris du dépôt QAI-demo) : à remplacer si vous choisissez un autre nom de marque.
 
 ## Mettre en ligne gratuitement

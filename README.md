@@ -2,18 +2,20 @@
 
 *Q-AI : Quality with AI.*
 
-Site d'une seule page, sans dépendance ni build : un seul fichier `index.html` (HTML, CSS et JavaScript inclus).
+Site d'une seule page, sans dépendance ni build : un fichier `index.html` (HTML, CSS et JavaScript inclus) et deux images.
 
 ## Ce qu'il contient
-- Accroche, problème, démo jouable, méthode en 4 étapes, offres (2 000 € / 4 000 € / 600 € HT par mois), profil, contact.
+- Accroche avec verdict, engagements, problème, démo jouable, exemple de rapport, parcours couverts, méthode, comparaison, rôle de l'IA, tarifs, publics, profil, questions, contact.
+- **Tarifs** (validés le 22/12/2026) : audit seul 990 €, Essentiel 3 490 € puis 790 €/mois, Standard 6 490 € puis 1 490 €/mois, sur mesure dès 9 900 € puis 2 290 €/mois. Offre des trois premiers clients : 1 490 € puis 790 €/mois. À retirer de la page quand les trois places sont prises.
+- **Images** : `images/`, captures du rapport d'exemple du dépôt QAI-demo (`exemples-rapports/`).
 - **Démo jouable** : une mini-boutique simulée dans le navigateur. Le visiteur active un bug (ou une « version mystère »), lance l'agent, voit les 10 scénarios NR-01 à NR-10 s'exécuter en direct sur la boutique, puis reçoit un rapport avec captures et synthèse. Les scénarios et les bugs reprennent ceux du dépôt QAI-demo.
 - **Formulaire de contact** : nom, entreprise, e-mail ou téléphone (au moins un), message, case d'accord RGPD.
 
-## À compléter (repéré en orange pointillé sur la page)
+## À compléter
 1. Dans le script, en haut : `const CONTACT = { email: '', telephone: '', formEndpoint: '' };`
    - `email`, `telephone` : renseignés (contact@qai.com, 06.83.14.99.36).
    - `formEndpoint` : branché sur Formspree (https://formspree.io/f/mqpbeyeo). Les demandes arrivent dans le tableau de bord Formspree et par e-mail.
-2. Dans le HTML : les mentions légales du pied de page (SIRET, adresse). Nom et LinkedIn sont renseignés.
+2. Dans le HTML : les mentions légales du pied de page (statut, SIRET, adresse) dès l'immatriculation. La page indique pour l'instant « entreprise en cours de création ».
 3. Le nom de marque est « Q-AI » (Quality with AI). Le dépôt garde son nom `QAI-OnePage` ; le nom de domaine reste à choisir.
 
 ## Mettre en ligne gratuitement

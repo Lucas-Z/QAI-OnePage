@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Q-AI · Quality with AI · Tests de non-régression par agents IA</title>
-<meta name="claude:search" content="Site vitrine d'une page pour une offre de tests de non-régression automatisés par agents IA. Le visiteur découvre le problème, la méthode, les offres et le profil, joue une démo où il introduit un bug dans une mini-boutique simulée puis lance l'agent qui rejoue dix scénarios et produit un rapport, et peut laisser ses coordonnées dans un formulaire de contact. Style sombre, net et légèrement futuriste, façon console de contrôle.">
-<meta name="description" content="Des agents IA rejouent vos parcours critiques chaque jour et vous envoient un rapport clair. Audit, déploiement, abonnement.">
+<title>Q-AI · Vos parcours critiques testés chaque jour</title>
+<meta name="claude:search" content="Site vitrine d'une page pour un service de tests de non-régression clé en main. Le visiteur joue une démo où il introduit un bug dans une mini-boutique simulée, regarde un vrai exemple de rapport avec son verdict, compare le service avec les tests à la main et les outils, consulte les tarifs et la FAQ, puis laisse ses coordonnées. Style sombre et net, bleu glacier et orange.">
+<meta name="description" content="Q-AI teste chaque jour vos parcours critiques : commande, paiement, compte client. Vous recevez un verdict clair avant chaque mise en production. Prix fixe, tests à vous.">
+<meta property="og:title" content="Q-AI · Vos parcours critiques testés chaque jour">
+<meta property="og:description" content="Un verdict clair avant chaque mise en production, sans travail pour votre équipe. Prix fixe, tests à vous.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -26,7 +30,6 @@ p{margin:0}a{color:var(--ac)}
 .wrap{max-width:var(--max);margin:0 auto}
 .band{padding:clamp(56px,8vw,110px) max(5vw,18px);position:relative}
 .alt{background:var(--bg2);border-block:1px solid var(--ln)}
-.lab{color:var(--ac);font-weight:500;font-size:15px;margin-bottom:14px}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--mu);max-width:60ch;margin-top:18px}
 .mu{color:var(--mu)}
 .todo{background:rgba(255,138,61,.12);outline:1px dashed var(--ko);border-radius:4px;padding:0 4px;color:#ffd2b3}
@@ -42,17 +45,29 @@ p{margin:0}a{color:var(--ac)}
 .logo{display:flex;align-items:center;gap:10px;font:600 19px "Space Grotesk";color:var(--ink);text-decoration:none}
 .logo svg{width:28px;height:28px}
 .logo-sub{display:block;font:500 11px/1.1 "Space Grotesk";letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-.nav nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.nav nav{display:flex;gap:22px;margin-left:auto}
 .nav nav a{color:var(--mu);text-decoration:none;font-size:15px}.nav nav a:hover{color:var(--ink)}
 .nav .btn{min-height:40px;padding:0 18px;font-size:15px}
-@media(max-width:860px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+.menu{display:none;margin-left:auto;position:relative}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 10px;font-weight:500}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:52px;width:220px;background:var(--sf2);border:1px solid var(--ln);border-radius:12px;padding:8px;display:grid}
+.menu div a{padding:11px 14px;color:var(--ink);text-decoration:none;border-radius:8px}
+.menu div a:hover{background:var(--bg)}
+@media(max-width:940px){.nav nav{display:none}.menu{display:block}}
+@media(max-width:480px){.nav .wrap{gap:10px}.logo-sub{display:none}}
 /* hero */
 .hero{overflow:hidden;padding-top:clamp(48px,7vw,96px)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 30%,rgba(79,141,245,.20),transparent 70%),linear-gradient(var(--ln) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/48px 48px;opacity:.55;mask-image:linear-gradient(#000 40%,transparent);pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;color:var(--mu);font-size:15px}
-.facts b{display:block;color:var(--ink);font:500 22px "Space Grotesk"}
+/* bandeau des engagements */
+.pledge{border-block:1px solid var(--ln);background:var(--bg2);padding:0 max(5vw,18px)}
+.pledge ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pledge li{padding:26px 24px 26px 0;color:var(--mu);font-size:15px}
+.pledge b{display:block;color:var(--ink);font:500 19px/1.3 "Space Grotesk";margin-bottom:4px}
+@media(max-width:900px){.pledge ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pledge li{padding:18px 16px 18px 0}}
+@media(max-width:480px){.pledge ul{grid-template-columns:minmax(0,1fr)}.pledge li{padding:14px 0}.pledge li+li{border-top:1px solid var(--ln)}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 /* hero run board */
 .board{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-radius:20px;padding:22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
@@ -65,13 +80,65 @@ p{margin:0}a{color:var(--ac)}
 .row em{margin-left:auto;font-style:normal;font-size:13px;color:var(--ok);white-space:nowrap}
 .row.ko em{color:var(--ko)}
 .note{margin-top:10px;padding:12px 14px;border-radius:10px;background:rgba(255,138,61,.1);border:1px solid rgba(255,138,61,.35);font-size:14px;color:#ffd9bf;animation:in .5s both}
+.verdict{margin-top:14px;padding:16px 18px;border-radius:12px;background:var(--ko);color:#1d0d02;animation:in .5s both}
+.verdict b{display:block;font:600 21px/1.2 "Space Grotesk"}
 .board small{display:block;margin-top:12px;color:var(--mu);font-size:13px}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
-/* problem */
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:26px}
-.card p{color:var(--mu);margin-top:10px}
-@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+/* listes à filet : problème, publics */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:48px}
+.cols.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols>div{border-top:2px solid var(--ac);padding-top:20px}
+.cols.pb>div{border-color:var(--ko)}
+.cols p{color:var(--mu);margin-top:10px}
+@media(max-width:1000px){.cols.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.cols.four{grid-template-columns:minmax(0,1fr)}}
+/* rapport */
+.rp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(28px,4vw,56px);margin-top:44px;align-items:start}
+@media(max-width:900px){.rp{grid-template-columns:minmax(0,1fr)}}
+.rp img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--ln)}
+.rp img[hidden]{display:none}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sw button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--mu);font:500 15px Inter;cursor:pointer}
+.sw button[aria-pressed=true]{color:var(--ink);border-color:var(--ac);background:var(--sf2)}
+.pts{display:grid;gap:22px}
+.pts strong{display:block;font:500 18px/1.3 "Space Grotesk";margin-bottom:4px}
+.pts p{color:var(--mu)}
+/* parcours couverts */
+.cov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:44px 0 0}
+.cov div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:20px 0;border-top:1px solid var(--ln)}
+.cov dt{font:500 18px/1.35 "Space Grotesk"}.cov dd{margin:0;color:var(--mu)}
+@media(max-width:900px){.cov{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cov div{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* comparaison : la bande bleue */
+.blue{background:var(--ac);color:#0b1220}
+.blue .lead{color:#1c2c48}
+.cmp{width:100%;border-collapse:collapse;margin-top:40px;table-layout:fixed}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:16px 18px;border-top:1px solid rgba(11,18,32,.28)}
+.cmp thead td{border:0}.cmp thead th{border:0;font:500 19px/1.3 "Space Grotesk"}
+.cmp tbody th{font-weight:600;padding-left:0;width:20%}
+.cmp .us{background:#0b1220;color:var(--ink);border-color:var(--ln)}
+.cmp thead .us{border-radius:14px 14px 0 0}.cmp tbody tr:last-child .us{border-radius:0 0 14px 14px}
+@media(max-width:760px){
+ .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp tbody th{display:block;width:auto}.cmp thead{display:none}
+ .cmp tr{padding:20px 0;border-top:1px solid rgba(11,18,32,.28)}
+ .cmp tbody th{border:0;padding:0 0 10px;font:500 20px "Space Grotesk"}
+ .cmp td{border:0;padding:6px 0}.cmp td::before{content:attr(data-l) " : ";font-weight:600}
+ .cmp .us,.cmp tbody tr:last-child .us{border-radius:10px;padding:12px 14px;margin-top:8px}}
+/* IA et humain */
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.duo>div{padding:28px;border-radius:var(--r);background:var(--sf)}
+.duo ul{margin:16px 0 0;padding:0 0 0 18px;color:var(--mu);display:grid;gap:10px}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq details{border-top:1px solid var(--ln)}.faq details:last-child{border-bottom:1px solid var(--ln)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font:500 18px/1.35 "Space Grotesk"}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ac);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--mu);padding:0 40px 20px 0;max-width:68ch}
 /* demo */
 .demo-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .ctrl{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
@@ -156,22 +223,30 @@ p{margin:0}a{color:var(--ac)}
 .step .pt{width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--ac);display:grid;place-items:center;margin-bottom:18px}
 .step .pt svg{width:20px;height:20px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .step p{color:var(--mu);margin-top:8px}
+.step .you{margin-top:14px;font-size:15px}.step .you b{color:var(--ink);font-weight:600}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps::before{display:none}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 /* offers */
-.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;align-items:stretch}
-.of{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.launch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;margin-top:44px;padding:clamp(22px,3vw,34px);border-radius:20px;background:var(--ac);color:#0b1220}
+.launch h3{font-size:clamp(22px,2.4vw,28px)}
+.launch p{margin-top:8px;max-width:62ch}
+.launch .pr{font:500 clamp(40px,5vw,58px)/1 "Space Grotesk";margin:0;white-space:nowrap}
+.launch .pr+p{margin-top:8px;font-weight:500}
+.launch .btn{background:#0b1220;border-color:#0b1220;color:var(--ink);margin-top:18px}
+@media(max-width:760px){.launch{grid-template-columns:minmax(0,1fr)}}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px;align-items:stretch}
+@media(max-width:1100px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.of{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.of .then{font-weight:500}
+.of .mu{margin-top:10px}
 .of.hi{border-color:var(--ac);background:linear-gradient(180deg,rgba(127,178,255,.10),var(--sf) 60%)}
-.of .nm{color:var(--mu);font-weight:500}
-.of .pr{font:500 clamp(34px,3.4vw,42px) "Space Grotesk";margin:10px 0 4px;white-space:nowrap}
+.of .nm{font:500 20px "Space Grotesk"}
+.of .pr{font:500 clamp(32px,2.7vw,38px) "Space Grotesk";margin:10px 0 2px;white-space:nowrap}
 .of .pr span{font-size:16px;color:var(--mu)}
 .of ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mu)}
 .of li{padding-left:24px;position:relative}
 .of li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(-45deg)}
-.of .tag{align-self:flex-start;font-size:13px;color:#0b1220;background:var(--ac);padding:2px 10px;border-radius:99px;margin-bottom:12px}
-@media(max-width:860px){.offers{grid-template-columns:minmax(0,1fr)}}
-.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.who span{border:1px solid var(--ln);border-radius:99px;padding:8px 16px;color:var(--mu);font-size:15px}
+@media(max-width:640px){.offers{grid-template-columns:minmax(0,1fr)}}
 /* profile */
 .prof{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .cred{display:grid;gap:14px}
@@ -198,6 +273,7 @@ form.cf{background:var(--sf);border:1px solid var(--ln);border-radius:20px;paddi
 .cf [aria-invalid=true]{border-color:var(--ko)}
 footer{padding:36px max(5vw,18px);border-top:1px solid var(--ln);color:var(--mu);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer .wrap nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{color:var(--mu)}
 footer details{max-width:620px}footer summary{cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -210,8 +286,11 @@ footer details{max-width:620px}footer summary{cursor:pointer}
     <span>Q-AI <small class="logo-sub">Quality with AI</small></span>
   </a>
   <nav aria-label="Sections">
-    <a href="#probleme">Le problème</a><a href="#demo">Démo</a><a href="#methode">Méthode</a><a href="#offres">Offres</a><a href="#profil">Profil</a>
+    <a href="#demo">Démo</a><a href="#rapport">Rapport</a><a href="#methode">Méthode</a><a href="#comparer">Comparer</a><a href="#offres">Tarifs</a><a href="#faq">Questions</a>
   </nav>
+  <details class="menu"><summary>Menu</summary><div>
+    <a href="#demo">Démo</a><a href="#rapport">Rapport</a><a href="#methode">Méthode</a><a href="#comparer">Comparer</a><a href="#offres">Tarifs</a><a href="#profil">Qui suis-je</a><a href="#faq">Questions</a>
+  </div></details>
   <a class="btn pri" href="#contact">Prendre contact</a>
 </div></header>
 
@@ -219,51 +298,51 @@ footer details{max-width:620px}footer summary{cursor:pointer}
 <section class="band hero">
   <div class="wrap">
     <div>
-      <p class="lab">Tests de non-régression par agents IA</p>
-      <h1>Vos parcours critiques vérifiés automatiquement, chaque jour.</h1>
-      <p class="lead">Des agents IA rejouent vos scénarios de test dans un vrai navigateur et vous envoient un rapport clair, lisible sans être développeur.</p>
+      <h1>Chaque matin, vous savez si votre site fonctionne.</h1>
+      <p class="lead">Q-AI teste vos parcours critiques à votre place : commande, paiement, compte client. Vous recevez un verdict clair, et la preuve de ce qui casse, avant vos clients.</p>
       <div class="cta">
         <a class="btn pri" href="#demo">Essayer la démo</a>
         <a class="btn" href="#contact">Parler de mon site</a>
       </div>
-      <div class="facts">
-        <div><b>Quotidien</b>ou hebdomadaire</div>
-        <div><b>En français</b>scénarios et rapports</div>
-        <div><b>Claude + Playwright</b>dans un vrai navigateur</div>
-      </div>
     </div>
-    <div class="board" role="img" aria-label="Exemple fictif de rapport : quatre parcours réussis, le paiement par carte en échec">
+    <div class="board" role="img" aria-label="Exemple fictif de rapport : quatre parcours réussis, le paiement par carte en échec, mise en production déconseillée">
       <div class="board-h"><b>Rapport de non-régression</b><span>Exécution de 06:00</span></div>
       <div class="row" style="animation-delay:.2s"><i></i>Création de compte<em>Réussi</em></div>
       <div class="row" style="animation-delay:.45s"><i></i>Recherche d'un produit<em>Réussi</em></div>
       <div class="row" style="animation-delay:.7s"><i></i>Ajout au panier<em>Réussi</em></div>
       <div class="row ko" style="animation-delay:.95s"><i></i>Paiement par carte<em>Échec</em></div>
       <div class="row" style="animation-delay:1.2s"><i></i>Espace client<em>Réussi</em></div>
-      <p class="note" style="animation-delay:1.45s">Paiement : le bouton « Valider » ne répond plus depuis la dernière mise en production. Capture d'écran jointe.</p>
+      <div class="verdict" style="animation-delay:1.45s"><b>Mise en production déconseillée</b>Le bouton « Valider » du paiement ne répond plus. Capture jointe.</div>
       <small>Exemple fictif, pour illustrer le format du rapport.</small>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="probleme">
+<section class="pledge" aria-label="Les engagements de Q-AI"><ul class="wrap">
+  <li><b>Zéro travail pour vous</b>J'écris, je lance et je répare les tests.</li>
+  <li><b>Un verdict chaque jour</b>Vous pouvez mettre en ligne, ou non, et pourquoi.</li>
+  <li><b>Les tests vous appartiennent</b>Du code Playwright standard, dès le premier jour.</li>
+  <li><b>Un prix fixe</b>Pas de crédits, pas de dépassement.</li>
+</ul></section>
+
+<section class="band" id="probleme">
   <div class="wrap">
-    <p class="lab">Le problème</p>
-    <h2>Chaque mise en production peut casser ce qui marchait hier.</h2>
-    <div class="grid3">
-      <div class="card"><h3>Un correctif, un effet de bord</h3><p>Une évolution sur la fiche produit casse le paiement, et personne ne l'a revérifié.</p></div>
-      <div class="card"><h3>Ce sont vos clients qui le voient</h3><p>Le bug est découvert par un utilisateur, un ticket au support ou une vente perdue.</p></div>
-      <div class="card"><h3>Faute de temps, on saute les tests</h3><p>Rejouer les mêmes parcours à la main prend des heures, et les scripts classiques cassent au moindre changement d'écran.</p></div>
+    <h2>On livre plus vite. On vérifie toujours à la main.</h2>
+    <p class="lead">Chaque mise en production peut casser ce qui marchait hier. Sans contrôle régulier, vous l'apprenez trop tard.</p>
+    <div class="cols pb">
+      <div><h3>Un correctif, un effet de bord</h3><p>Une évolution sur la fiche produit casse le paiement, et personne ne l'a revérifié.</p></div>
+      <div><h3>Vos clients le voient avant vous</h3><p>Le bug arrive par un ticket au support, ou par une vente perdue dont personne ne vous parle.</p></div>
+      <div><h3>Faute de temps, on saute les tests</h3><p>Rejouer les mêmes parcours à la main prend des heures. Les scripts laissés sans suivi cassent au premier changement d'écran.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="demo">
+<section class="band alt" id="demo">
   <div class="wrap">
     <div class="demo-top">
       <div>
-        <p class="lab">Démo interactive</p>
         <h2>Cassez la boutique. L'agent trouve le bug.</h2>
-        <p class="lead">Introduisez une régression dans cette petite boutique, puis lancez l'agent : il rejoue dix scénarios de test sous vos yeux et vous remet son rapport.</p>
+        <p class="lead">Introduisez une régression dans cette petite boutique, puis lancez l'agent : il rejoue dix scénarios de test sous vos yeux et vous remet son rapport.</p>
       </div>
     </div>
 
@@ -295,38 +374,118 @@ footer details{max-width:620px}footer summary{cursor:pointer}
       </div>
     </div>
     <div id="report"></div>
-    <p class="disc">Démo simulée dans votre navigateur, avec une boutique fictive. Dans l'offre réelle, l'agent pilote un vrai navigateur (Playwright) sur votre site, à la fréquence convenue.</p>
+    <p class="disc">Démo simulée dans votre navigateur, avec une boutique fictive. Dans l'offre réelle, les tests pilotent un vrai navigateur (Playwright) sur votre site, à la fréquence convenue.</p>
   </div>
 </section>
 
-<section class="band alt" id="methode">
+<section class="band" id="rapport">
   <div class="wrap">
-    <p class="lab">Comment ça marche</p>
-    <h2>Du parcours métier au rapport, en quatre étapes.</h2>
+    <h2>Un rapport qui répond à une seule question : on met en ligne ?</h2>
+    <p class="lead">Voici le vrai rapport Q-AI, produit sur ma boutique de démonstration. Il se lit sans être développeur.</p>
+    <div class="rp">
+      <div>
+        <div class="sw" role="group" aria-label="Choisir l'exemple de rapport">
+          <button type="button" data-rp="ko" aria-pressed="true">Version avec des bugs</button>
+          <button type="button" data-rp="ok" aria-pressed="false">Version saine</button>
+        </div>
+        <img id="rp-ko" src="images/rapport-anomalies.webp" width="1650" height="1290" alt="Rapport Q-AI : 14 scénarios, 8 anomalies, mise en production déconseillée, avec étapes, résultat attendu, résultat obtenu et captures d'écran">
+        <img id="rp-ok" src="images/rapport-feu-vert.webp" width="1650" height="1290" alt="Rapport Q-AI : 14 scénarios conformes, feu vert pour la mise en production" hidden>
+      </div>
+      <div class="pts">
+        <div><strong>Le verdict en premier</strong><p>Mise en production possible ou déconseillée, avec le nombre d'anomalies bloquantes.</p></div>
+        <div><strong>Les anomalies par priorité</strong><p>Ce qui empêche de vendre passe avant le reste.</p></div>
+        <div><strong>Attendu, obtenu, capture</strong><p>Votre développeur sait quoi corriger sans devoir reproduire le bug.</p></div>
+        <div><strong>Un ticket Jira prérempli</strong><p>Un bouton sur chaque anomalie, si votre équipe utilise Jira.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="parcours">
+  <div class="wrap">
+    <h2>Tout le parcours de votre client, pas seulement la page d'accueil.</h2>
+    <dl class="cov">
+      <div><dt>Catalogue et recherche</dt><dd>Les produits s'affichent, avec le bon prix et le bon détail.</dd></div>
+      <div><dt>Panier et montants</dt><dd>Quantités, remises, frais de port et total sont justes.</dd></div>
+      <div><dt>Commande et paiement</dt><dd>L'achat va jusqu'à la confirmation, en mode test.</dd></div>
+      <div><dt>Compte client</dt><dd>Inscription, connexion et suivi des commandes.</dd></div>
+      <div><dt>Formulaires</dt><dd>Devis, réservation, contact : les erreurs de saisie sont bien refusées.</dd></div>
+      <div><dt>Du site au back-office</dt><dd>La commande passée en ligne arrive dans l'outil de gestion (offre sur mesure).</dd></div>
+    </dl>
+    <p class="disc">Sites et applications web, sur ordinateur et en format mobile. Les applications iOS et Android ne sont pas couvertes.</p>
+  </div>
+</section>
+
+<section class="band" id="methode">
+  <div class="wrap">
+    <h2>Un peu de votre temps au départ. Je m'occupe du reste.</h2>
     <div class="steps">
-      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Cibler</h3><p>On identifie ensemble les parcours qui ne doivent jamais casser : inscription, commande, paiement, réservation.</p></div>
-      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg></div><h3>Rédiger</h3><p>Chaque parcours devient un scénario en français, avec ses étapes et ses résultats attendus.</p></div>
-      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div><h3>Exécuter</h3><p>Les agents rejouent les scénarios dans un navigateur, chaque jour ou chaque semaine.</p></div>
-      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Rapporter</h3><p>Vous recevez ce qui passe, ce qui casse, et la capture d'écran de l'erreur, par e-mail ou dans l'outil de votre équipe.</p></div>
+      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Cibler</h3><p>L'audit repère les parcours qui ne doivent jamais casser, et ce que coûterait une panne.</p><p class="you"><b>Votre part :</b> un échange de 30 minutes et un accès de test.</p></div>
+      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg></div><h3>Rédiger</h3><p>Chaque parcours devient un scénario en français, puis un test automatisé.</p><p class="you"><b>Votre part :</b> relire et valider les scénarios.</p></div>
+      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div><h3>Exécuter</h3><p>Les tests tournent chaque jour dans un vrai navigateur, et avant vos mises en production.</p><p class="you"><b>Votre part :</b> aucune.</p></div>
+      <div class="step"><div class="pt"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Suivre</h3><p>Vous recevez le verdict. Quand votre site évolue, je mets les tests à jour.</p><p class="you"><b>Votre part :</b> lire le verdict.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="offres">
+<section class="band blue" id="comparer">
   <div class="wrap">
-    <p class="lab">Les offres</p>
-    <h2>Trois étapes, un prix clair à chaque fois.</h2>
-    <div class="offers">
-      <div class="of"><p class="nm">Audit</p><p class="pr">2 000 € <span>HT</span></p><p class="mu">Pour savoir quoi tester, et pourquoi.</p>
-        <ul><li>Analyse de vos parcours critiques</li><li>Choix des scénarios prioritaires</li><li>Stratégie de test écrite et partagée</li></ul></div>
-      <div class="of"><p class="nm">Déploiement</p><p class="pr">4 000 € <span>HT</span></p><p class="mu">Pour avoir des tests qui tournent.</p>
-        <ul><li>Rédaction des scénarios</li><li>Mise en place des agents et du rapport</li><li>Premières exécutions commentées</li></ul></div>
-      <div class="of hi"><span class="tag">Le cœur de l'offre</span><p class="nm">Abonnement</p><p class="pr">600 € <span>HT / mois</span></p><p class="mu">Pour que les tests restent à jour.</p>
-        <ul><li>Exécution quotidienne ou hebdomadaire</li><li>Rapports et alertes en cas d'échec</li><li>Maintenance des scénarios quand votre site évolue</li></ul></div>
+    <h2>Un outil vous donne du travail en plus. Q-AI vous l'enlève.</h2>
+    <p class="lead">Un bon outil convient à une équipe qui a déjà un testeur. Si personne chez vous n'a le temps d'écrire et de lire les tests, il vous faut un service.</p>
+    <table class="cmp">
+      <thead><tr><td></td><th scope="col">Tests à la main</th><th scope="col">Outil d'automatisation</th><th scope="col" class="us">Q-AI</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Qui écrit les tests</th><td data-l="À la main">Votre équipe, quand elle a le temps</td><td data-l="Outil">Votre équipe, après une prise en main</td><td data-l="Q-AI" class="us">Un consultant QA</td></tr>
+        <tr><th scope="row">Quand l'écran change</th><td data-l="À la main">On recommence tout</td><td data-l="Outil">Réparation assistée, à vérifier par vous</td><td data-l="Q-AI" class="us">Je répare, c'est compris</td></tr>
+        <tr><th scope="row">Ce que vous recevez</th><td data-l="À la main">Un avis oral, ou rien</td><td data-l="Outil">Des résultats à trier</td><td data-l="Q-AI" class="us">Un verdict vérifié et ses preuves</td></tr>
+        <tr><th scope="row">À qui sont les tests</th><td data-l="À la main">Rien n'est conservé</td><td data-l="Outil">Selon l'offre souscrite</td><td data-l="Q-AI" class="us">À vous, dès le premier jour</td></tr>
+        <tr><th scope="row">Le coût</th><td data-l="À la main">Des heures à chaque version</td><td data-l="Outil">Un abonnement, plus le temps de votre équipe</td><td data-l="Q-AI" class="us">Un prix fixe, tout compris</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="ia">
+  <div class="wrap">
+    <h2>L'IA accélère. Un testeur décide.</h2>
+    <div class="duo">
+      <div><h3>Ce que fait l'IA</h3><ul><li>Elle aide à écrire les tests à partir des scénarios en français.</li><li>Elle propose une réparation quand un écran change.</li><li>Elle aide à résumer les échecs.</li></ul></div>
+      <div><h3>Ce que je fais</h3><ul><li>Je choisis quoi tester, et dans quel ordre.</li><li>Je relis chaque test avant de le mettre en service.</li><li>Je vérifie chaque échec avant de vous alerter.</li></ul></div>
+      <div><h3>Ce qui protège votre site</h3><ul><li>Rien n'est lancé sans votre accord écrit.</li><li>Les tests utilisent des comptes et des clients fictifs.</li><li>L'exécution suit les mêmes étapes chaque jour : l'IA n'improvise pas sur votre site.</li></ul></div>
     </div>
-    <p class="disc">Tarifs de départ, ajustés au nombre de parcours et à la fréquence d'exécution.</p>
-    <div class="who" aria-label="Pour qui">
-      <span>Sites e-commerce</span><span>Éditeurs de logiciels</span><span>PME avec un outil en ligne</span><span>Équipes qui livrent souvent, sans QA dédiée</span>
+  </div>
+</section>
+
+<section class="band alt" id="offres">
+  <div class="wrap">
+    <h2>Un prix fixe, audit compris.</h2>
+    <p class="lead">Une mise en place, puis un abonnement mensuel. Vous connaissez le montant avant de commencer.</p>
+    <div class="launch">
+      <div><h3>Offre réservée aux trois premiers clients</h3><p>La formule Essentiel complète, avec 2 000 € de remise sur la mise en place. En échange : un témoignage, le droit de vous citer et trois mois d'engagement.</p><a class="btn" href="#contact">Demander une des trois places</a></div>
+      <div><p class="pr">1 490 €</p><p>HT au lieu de 3 490 €,<br>puis 790 € HT par mois</p></div>
+    </div>
+    <div class="offers">
+      <div class="of"><p class="nm">Audit seul</p><p class="pr">990 € <span>HT</span></p><p class="then">Sans abonnement</p><p class="mu">Pour savoir quoi tester, et pourquoi.</p>
+        <ul><li>Parcours critiques et risques</li><li>Plan de test écrit</li><li>Déduit si vous continuez sous 30 jours</li></ul></div>
+      <div class="of hi"><p class="nm">Essentiel</p><p class="pr">3 490 € <span>HT</span></p><p class="then">puis 790 € HT par mois</p><p class="mu">Pour protéger le parcours d'achat.</p>
+        <ul><li>10 scénarios, audit compris</li><li>Exécution quotidienne</li><li>Verdict avant mise en production</li><li>Maintenance des tests</li><li>Rapport mensuel</li></ul></div>
+      <div class="of"><p class="nm">Standard</p><p class="pr">6 490 € <span>HT</span></p><p class="then">puis 1 490 € HT par mois</p><p class="mu">Pour couvrir tout le site.</p>
+        <ul><li>25 scénarios, audit compris</li><li>Tout le service Essentiel</li><li>Point mensuel de 30 minutes</li></ul></div>
+      <div class="of"><p class="nm">Sur mesure</p><p class="pr"><span>dès</span> 9 900 € <span>HT</span></p><p class="then">puis dès 2 290 € HT par mois</p><p class="mu">Pour plusieurs applications.</p>
+        <ul><li>Tests entre systèmes (SIT)</li><li>Création automatique des tickets Jira</li><li>Périmètre défini avec vous</li></ul></div>
+    </div>
+    <p class="disc">Scénario supplémentaire : 290 € HT à la création, puis 65 € HT par mois.</p>
+  </div>
+</section>
+
+<section class="band" id="publics">
+  <div class="wrap">
+    <h2>Pour ceux qui livrent souvent, sans équipe QA.</h2>
+    <div class="cols four">
+      <div><h3>E-commerçants</h3><p>Une panne de paiement se voit le matin même, pas dans les ventes de la semaine.</p></div>
+      <div><h3>Éditeurs de logiciels</h3><p>Vous gardez votre rythme de livraison, avec un contrôle avant chaque version.</p></div>
+      <div><h3>PME avec un outil en ligne</h3><p>Réservation, devis, espace client : l'outil dont dépend l'activité reste sous surveillance.</p></div>
+      <div><h3>Agences web</h3><p>Vous ajoutez des tests à vos contrats de maintenance, sans recruter. Conditions dédiées sur demande.</p></div>
     </div>
   </div>
 </section>
@@ -334,22 +493,34 @@ footer details{max-width:620px}footer summary{cursor:pointer}
 <section class="band alt" id="profil">
   <div class="wrap prof">
     <div>
-      <p class="lab">Qui suis-je</p>
-      <h2>L'IA exécute. La stratégie de test, c'est mon métier.</h2>
-      <p class="lead">Je suis Lucas Zarka, consultant QA. Beaucoup savent brancher un outil d'IA ; mon travail est de savoir quoi tester, dans quel ordre, et pourquoi.</p>
+      <h2>Savoir quoi tester, c'est mon métier.</h2>
+      <p class="lead">Je suis Lucas Zarka, consultant QA. Beaucoup savent brancher un outil d'IA ; mon travail est de savoir quoi tester, dans quel ordre, et pourquoi. La personne qui teste votre site est celle qui vous répond.</p>
     </div>
     <div class="cred">
-      <div><b>QA</b><p><strong>Plusieurs années de tests</strong>Consultant IT, notamment chez Accenture : stratégie de test, recette, non-régression.</p></div>
-      <div><b>PSPO</b><p><strong>Un regard produit</strong>Product Owner certifié : je priorise ce qui compte pour votre activité, pas ce qui est facile à tester.</p></div>
-      <div><b>IA</b><p><strong>Un coût maîtrisé</strong>Les agents font le travail répétitif, ce qui rend un suivi régulier accessible à une PME.</p></div>
+      <div><b>QA</b><p><strong>Plusieurs années de tests</strong>Consultant IT, notamment chez Accenture : stratégie de test, recette, non-régression.</p></div>
+      <div><b>PSPO</b><p><strong>Un regard produit</strong>Product Owner certifié : je priorise ce qui compte pour votre activité, pas ce qui est facile à tester.</p></div>
+      <div><b>IA</b><p><strong>Un coût maîtrisé</strong>L'IA et l'automatisation font le travail répétitif, ce qui rend un suivi régulier accessible à une PME.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="contact">
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <h2>Vos questions avant de commencer.</h2>
+    <div>
+      <details open><summary>Avez-vous déjà des clients à citer ?</summary><p>Pas encore : Q-AI démarre. C'est pour cela que les trois premiers clients paient 2 000 € de moins. Vous pouvez juger la démo et le rapport dès maintenant, sur cette page.</p></details>
+      <details><summary>Combien de temps prend la mise en place ?</summary><p>Environ cinq jours de travail pour 10 scénarios, une fois l'accès à votre environnement de test ouvert.</p></details>
+      <details><summary>Que se passe-t-il si vous êtes absent ?</summary><p>Les tests continuent de tourner automatiquement. Le code est chez vous, dans un format répandu : un autre testeur ou développeur Playwright peut le reprendre.</p></details>
+      <details><summary>Et si l'IA se trompe ?</summary><p>L'IA aide à écrire et à réparer les tests, elle ne décide pas du résultat. L'exécution suit les mêmes étapes chaque jour, et je vérifie chaque échec avant de vous alerter.</p></details>
+      <details><summary>Puis-je arrêter l'abonnement ?</summary><p>Oui, après trois mois d'engagement, d'un mois sur l'autre. Vous gardez vos tests.</p></details>
+      <details><summary>Que se passe-t-il si nous refaisons le site ?</summary><p>Les petites évolutions sont comprises dans l'abonnement. Une refonte complète fait l'objet d'un devis avant tout travail.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="contact">
   <div class="wrap ct">
     <div>
-      <p class="lab">Contact</p>
       <h2>Parlons de vos parcours critiques.</h2>
       <p class="lead">Un premier échange de 30 minutes pour identifier ce qui mérite d'être surveillé chez vous. Sans engagement.</p>
       <div class="coords">
@@ -363,8 +534,8 @@ footer details{max-width:620px}footer summary{cursor:pointer}
       <label>Entreprise<input name="entreprise" autocomplete="organization"></label>
       <label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email"></label>
       <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" inputmode="tel"></label>
-      <p class="hint full">Indiquez au moins un moyen de vous joindre : e-mail ou téléphone.</p>
-      <label class="full">Votre site et ce que vous aimeriez vérifier<textarea name="message" placeholder="Ex. : notre tunnel de commande, la création de compte…"></textarea></label>
+      <p class="hint full">Indiquez au moins un moyen de vous joindre : e-mail ou téléphone.</p>
+      <label class="full">Votre site et ce que vous aimeriez vérifier<textarea name="message" placeholder="Ex. : notre tunnel de commande, la création de compte…"></textarea></label>
       <label class="chk full"><input type="checkbox" name="rgpd" required>J'accepte que ces informations servent uniquement à me recontacter au sujet de ma demande.</label>
       <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
         <button class="btn pri" type="submit" id="cfbtn">Être recontacté</button>
@@ -376,9 +547,11 @@ footer details{max-width:620px}footer summary{cursor:pointer}
 </main>
 
 <footer><div class="wrap">
-  <p>Q-AI · Quality with AI · Lucas Zarka · Tests de non-régression par agents IA</p>
+  <p>Q-AI, Quality with AI. Tests de non-régression par Lucas Zarka.</p>
+  <nav aria-label="Pied de page"><a href="#demo">Démo</a><a href="#rapport">Rapport</a><a href="#offres">Tarifs</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
   <details><summary>Mentions légales</summary>
-    <p style="margin-top:8px">Éditeur : Lucas Zarka, entrepreneur individuel, SIRET <span class="todo">[à compléter]</span>, <span class="todo">[adresse]</span>. Hébergement : GitHub Inc., 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis. Les données du formulaire servent uniquement à vous recontacter et ne sont pas cédées à des tiers.</p>
+    <!-- À COMPLÉTER dès l'immatriculation : statut, SIRET et adresse professionnelle. -->
+    <p style="margin-top:8px">Éditeur et directeur de la publication : Lucas Zarka. Entreprise en cours de création, le numéro SIRET sera ajouté dès l'immatriculation. Hébergement : GitHub Inc., 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis. Les données du formulaire transitent par Formspree, servent uniquement à vous recontacter et ne sont pas cédées à des tiers.</p>
   </details>
 </div></footer>
 
@@ -394,6 +567,14 @@ const CONTACT = { email: 'contact@qai.com', telephone: '06.83.14.99.36', formEnd
 const $ = (s, r = document) => r.querySelector(s);
 if (CONTACT.email) { const a = $('#c-mail'); a.textContent = CONTACT.email; a.href = 'mailto:' + CONTACT.email; a.classList.remove('todo'); }
 if (CONTACT.telephone) { const a = $('#c-tel'); a.textContent = CONTACT.telephone; a.href = 'tel:' + CONTACT.telephone.replace(/[^\d+]/g, ''); a.classList.remove('todo'); }
+
+/* ---------- menu mobile et exemple de rapport ---------- */
+const menu = $('.menu');
+menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+const rpBtns = [...document.querySelectorAll('[data-rp]')];
+rpBtns.forEach(b => b.addEventListener('click', () => rpBtns.forEach(x => {
+  const on = x === b; x.setAttribute('aria-pressed', on); $('#rp-' + x.dataset.rp).hidden = !on;
+})));
 
 /* ---------- formulaire de contact ---------- */
 const cf = $('#cf'), cfmsg = $('#cfmsg');
@@ -684,7 +865,7 @@ function report(res, dur) {
   $('#report').innerHTML = `<div class="rep">
     <div class="rep-h"><div><h3 style="font-size:24px">Rapport de non-régression</h3><p class="mu" style="margin-top:4px">La Petite Boutique · ${new Date().toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })} · ${dur} s</p></div>
       <div class="kpis"><div class="k-ok"><b>${res.length - ko.length}</b><span>réussis</span></div><div class="k-ko"><b>${ko.length}</b><span>en échec</span></div><div><b>${res.length}</b><span>scénarios</span></div></div></div>
-    <div class="ana"><h3>Synthèse de l'agent</h3>${ana}<small>Dans l'offre réelle, cette synthèse est rédigée par Claude à partir des résultats et des captures. Ici, elle est pré-écrite pour la démo.</small></div>
+    <div class="ana"><h3>Synthèse de l'agent</h3>${ana}<small>Dans l'offre réelle, je prépare cette synthèse avec l'aide de l'IA, puis je la relis. Ici, elle est pré-écrite pour la démo.</small></div>
     ${ko.length ? `<div class="fails">${ko.map(r => `<div class="fail"><div><h4>${r.s.id} · ${esc(r.s.t)}</h4><dl><dt>Priorité</dt><dd>${r.s.p}</dd><dt>Page</dt><dd>${esc(r.url)}</dd><dt>Attendu</dt><dd>${esc(r.att)}</dd><dt>Obtenu</dt><dd style="color:var(--ko)">${esc(r.obt)}</dd></dl></div><div class="shot" aria-label="Capture de la boutique au moment de l'échec"><div>${r.shot}</div></div></div>`).join('')}</div>` : ''}
   </div>`;
   $('#report').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });

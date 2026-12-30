@@ -5,7 +5,7 @@
 Site d'une seule page, sans dépendance ni build : un fichier `index.html` (HTML, CSS et JavaScript inclus) et deux images.
 
 ## Ce qu'il contient
-- Accroche avec verdict, engagements, problème, démo jouable, exemple de rapport, parcours couverts, méthode, comparaison, rôle de l'IA, tarifs, publics, profil, questions, contact.
+- Accroche avec verdict, engagements, problème, démo jouable, exemple de rapport, parcours couverts, méthode, comparaison, rôle de l'IA, tarifs, publics, questions, profil, contact.
 - **Tarifs** (validés le 22/12/2026) : audit seul 990 €, Essentiel 3 490 € puis 790 €/mois, Standard 6 490 € puis 1 490 €/mois, sur mesure dès 9 900 € puis 2 290 €/mois. Offre des trois premiers clients : 1 490 € puis 790 €/mois. À retirer de la page quand les trois places sont prises.
 - **Images** : `images/`, captures du rapport d'exemple du dépôt QAI-demo (`exemples-rapports/`).
 - **Démo jouable** : une mini-boutique simulée dans le navigateur. Le visiteur active un bug (ou une « version mystère »), lance l'agent, voit les 10 scénarios NR-01 à NR-10 s'exécuter en direct sur la boutique, puis reçoit un rapport avec captures et synthèse. Les scénarios et les bugs reprennent ceux du dépôt QAI-demo.
@@ -17,6 +17,7 @@ Site d'une seule page, sans dépendance ni build : un fichier `index.html` (HTML
    - `formEndpoint` : branché sur Formspree (https://formspree.io/f/mqpbeyeo). Les demandes arrivent dans le tableau de bord Formspree et par e-mail.
 2. Dans le HTML : les mentions légales du pied de page (statut, SIRET, adresse) dès l'immatriculation. La page indique pour l'instant « entreprise en cours de création ».
 3. Le nom de marque est « Q-AI » (Quality with AI). Le dépôt garde son nom `QAI-OnePage` ; le nom de domaine reste à choisir.
+4. La photo de la section profil : déposer `images/lucas-zarka.webp` (portrait 4:5), puis remplacer les initiales « LZ » par l'image, comme indiqué en commentaire dans le HTML.
 
 ## Mettre en ligne gratuitement
 - **GitHub Pages** : Settings > Pages > Source « Deploy from a branch » > `main` / racine. Le site sera sur `https://lucas-z.github.io/QAI-OnePage/`.

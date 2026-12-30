@@ -248,12 +248,14 @@ p{margin:0}a{color:var(--ac)}
 .of li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(-45deg)}
 @media(max-width:640px){.offers{grid-template-columns:minmax(0,1fr)}}
 /* profile */
-.prof{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.cred{display:grid;gap:14px}
-.cred div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border:1px solid var(--ln);border-radius:var(--r);background:var(--sf)}
-.cred b{font:500 22px "Space Grotesk";color:var(--ac)}
-.cred p{color:var(--mu)}.cred strong{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
-@media(max-width:860px){.prof{grid-template-columns:minmax(0,1fr)}}
+.prof{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait span{font:500 88px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.04em;color:var(--ac)}
+.cred{list-style:none;margin:32px 0;padding:0;border-bottom:1px solid var(--ln)}
+.cred li{padding:16px 0;border-top:1px solid var(--ln);color:var(--mu)}
+.cred strong{display:block;color:var(--ink);font:500 18px/1.3 "Space Grotesk",Inter,sans-serif;margin-bottom:2px}
+@media(max-width:860px){.prof{grid-template-columns:minmax(0,1fr)}.portrait{width:min(240px,70%)}}
 /* contact */
 .ct{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
 @media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
@@ -289,7 +291,7 @@ footer details{max-width:620px}footer summary{cursor:pointer}
     <a href="#demo">Démo</a><a href="#rapport">Rapport</a><a href="#methode">Méthode</a><a href="#comparer">Comparer</a><a href="#offres">Tarifs</a><a href="#faq">Questions</a>
   </nav>
   <details class="menu"><summary>Menu</summary><div>
-    <a href="#demo">Démo</a><a href="#rapport">Rapport</a><a href="#methode">Méthode</a><a href="#comparer">Comparer</a><a href="#offres">Tarifs</a><a href="#profil">Qui suis-je</a><a href="#faq">Questions</a>
+    <a href="#demo">Démo</a><a href="#rapport">Rapport</a><a href="#methode">Méthode</a><a href="#comparer">Comparer</a><a href="#offres">Tarifs</a><a href="#faq">Questions</a><a href="#profil">Qui suis-je</a>
   </div></details>
   <a class="btn pri" href="#contact">Prendre contact</a>
 </div></header>
@@ -490,21 +492,7 @@ footer details{max-width:620px}footer summary{cursor:pointer}
   </div>
 </section>
 
-<section class="band alt" id="profil">
-  <div class="wrap prof">
-    <div>
-      <h2>Savoir quoi tester, c'est mon métier.</h2>
-      <p class="lead">Je suis Lucas Zarka, consultant QA. Beaucoup savent brancher un outil d'IA ; mon travail est de savoir quoi tester, dans quel ordre, et pourquoi. La personne qui teste votre site est celle qui vous répond.</p>
-    </div>
-    <div class="cred">
-      <div><b>QA</b><p><strong>Plusieurs années de tests</strong>Consultant IT, notamment chez Accenture : stratégie de test, recette, non-régression.</p></div>
-      <div><b>PSPO</b><p><strong>Un regard produit</strong>Product Owner certifié : je priorise ce qui compte pour votre activité, pas ce qui est facile à tester.</p></div>
-      <div><b>IA</b><p><strong>Un coût maîtrisé</strong>L'IA et l'automatisation font le travail répétitif, ce qui rend un suivi régulier accessible à une PME.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="faq">
+<section class="band alt" id="faq">
   <div class="wrap faq">
     <h2>Vos questions avant de commencer.</h2>
     <div>
@@ -514,6 +502,24 @@ footer details{max-width:620px}footer summary{cursor:pointer}
       <details><summary>Et si l'IA se trompe ?</summary><p>L'IA aide à écrire et à réparer les tests, elle ne décide pas du résultat. L'exécution suit les mêmes étapes chaque jour, et je vérifie chaque échec avant de vous alerter.</p></details>
       <details><summary>Puis-je arrêter l'abonnement ?</summary><p>Oui, après trois mois d'engagement, d'un mois sur l'autre. Vous gardez vos tests.</p></details>
       <details><summary>Que se passe-t-il si nous refaisons le site ?</summary><p>Les petites évolutions sont comprises dans l'abonnement. Une refonte complète fait l'objet d'un devis avant tout travail.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="profil">
+  <div class="wrap prof">
+    <!-- Photo : déposer images/lucas-zarka.webp (portrait 4:5) puis remplacer le <span> par
+         <img src="images/lucas-zarka.webp" alt="Lucas Zarka" width="800" height="1000" loading="lazy"> -->
+    <div class="portrait"><span aria-hidden="true">LZ</span></div>
+    <div>
+      <h2>Savoir quoi tester, c'est mon métier.</h2>
+      <p class="lead">Je suis Lucas Zarka, test lead. J'ai piloté des campagnes de tests pour de grandes maisons de luxe, jusqu'au feu vert avant la mise en production. Avec Q-AI, je mets cette rigueur au service de votre site, et c'est moi qui vous réponds.</p>
+      <ul class="cred">
+        <li><strong>Accenture et Adone Conseil</strong>Plus de trois ans en tests, support et assurance qualité.</li>
+        <li><strong>Plus de 40 testeurs coordonnés</strong>Sur le déploiement d'un logiciel de gestion SAP, en français et en anglais.</li>
+        <li><strong>Product Owner certifié (PSPO I)</strong>Je teste d'abord ce qui compte pour votre activité.</li>
+      </ul>
+      <a class="btn" href="https://www.linkedin.com/in/lucas-zarka" target="_blank" rel="noopener">Voir mon profil LinkedIn</a>
     </div>
   </div>
 </section>

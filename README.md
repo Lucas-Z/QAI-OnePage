@@ -13,7 +13,7 @@ Site d'une seule page, sans dépendance ni build : un fichier `index.html` (HTML
 
 ## À compléter
 1. Dans le script, en haut : `const CONTACT = { email: '', telephone: '', formEndpoint: '' };`
-   - `email`, `telephone` : renseignés (contact@qai.com, 06.83.14.99.36).
+   - `email`, `telephone` : renseignés (lucas.zarka@icloud.com, 06.83.14.99.36).
    - `formEndpoint` : branché sur Formspree (https://formspree.io/f/mqpbeyeo). Les demandes arrivent dans le tableau de bord Formspree et par e-mail.
 2. Dans le HTML : les mentions légales du pied de page (statut, SIRET, adresse) dès l'immatriculation. La page indique pour l'instant « entreprise en cours de création ».
 3. Le nom de marque est « Q-AI » (Quality with AI). Le dépôt garde son nom `QAI-OnePage` ; le nom de domaine reste à choisir.

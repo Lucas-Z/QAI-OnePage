@@ -11,6 +11,8 @@ Site d'une seule page, sans dépendance ni build : un fichier `index.html` (HTML
 - **Démo jouable** : une mini-boutique simulée dans le navigateur. Le visiteur active un bug (ou une « version mystère »), lance l'agent, voit les 10 scénarios NR-01 à NR-10 s'exécuter en direct sur la boutique, puis reçoit un rapport avec captures et synthèse. Les scénarios et les bugs reprennent ceux du dépôt QAI-demo.
 - **Formulaire de contact** : nom, entreprise, e-mail ou téléphone (au moins un), message, case d'accord RGPD.
 
+- **Charte graphique** (validée le 30/12/2026) : fond blanc, prune `#400A53` (textes, fonds sombres), framboise `#F21155` (échecs, accents), bleu `#4393FA` (boutons, réussites). Texte blanc sur framboise ou bleu : gros textes seulement. Les couleurs sont en variables CSS en haut de `index.html` ; le logo et l'icône d'onglet y sont inclus en SVG.
+
 ## À compléter
 1. Dans le script, en haut : `const CONTACT = { email: '', telephone: '', formEndpoint: '' };`
    - `email`, `telephone` : renseignés (lucas.zarka@icloud.com, 06.83.14.99.36).

@@ -248,12 +248,13 @@ p{margin:0}a{color:var(--ac)}
 .of li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(-45deg)}
 @media(max-width:640px){.offers{grid-template-columns:minmax(0,1fr)}}
 /* profile */
-.prof{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.cred{display:grid;gap:14px}
-.cred div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border:1px solid var(--ln);border-radius:var(--r);background:var(--sf)}
-.cred b{font:500 22px "Space Grotesk";color:var(--ac)}
-.cred p{color:var(--mu)}.cred strong{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
-@media(max-width:860px){.prof{grid-template-columns:minmax(0,1fr)}}
+.prof{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:20px;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.cred{list-style:none;margin:32px 0;padding:0;border-bottom:1px solid var(--ln)}
+.cred li{padding:16px 0;border-top:1px solid var(--ln);color:var(--mu)}
+.cred strong{display:block;color:var(--ink);font:500 18px/1.3 "Space Grotesk",Inter,sans-serif;margin-bottom:2px}
+@media(max-width:860px){.prof{grid-template-columns:minmax(0,1fr)}.portrait{width:min(240px,70%)}}
 /* contact */
 .ct{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
 @media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
@@ -289,7 +290,7 @@ footer details{max-width:620px}footer summary{cursor:pointer}
     <a href="#demo">Démo</a><a href="#rapport">Rapport</a><a href="#methode">Méthode</a><a href="#comparer">Comparer</a><a href="#offres">Tarifs</a><a href="#faq">Questions</a>
   </nav>
   <details class="menu"><summary>Menu</summary><div>
-    <a href="#demo">Démo</a><a href="#rapport">Rapport</a><a href="#methode">Méthode</a><a href="#comparer">Comparer</a><a href="#offres">Tarifs</a><a href="#profil">Qui suis-je</a><a href="#faq">Questions</a>
+    <a href="#demo">Démo</a><a href="#rapport">Rapport</a><a href="#methode">Méthode</a><a href="#comparer">Comparer</a><a href="#offres">Tarifs</a><a href="#faq">Questions</a><a href="#profil">Qui suis-je</a>
   </div></details>
   <a class="btn pri" href="#contact">Prendre contact</a>
 </div></header>
@@ -490,21 +491,7 @@ footer details{max-width:620px}footer summary{cursor:pointer}
   </div>
 </section>
 
-<section class="band alt" id="profil">
-  <div class="wrap prof">
-    <div>
-      <h2>Savoir quoi tester, c'est mon métier.</h2>
-      <p class="lead">Je suis Lucas Zarka, consultant QA. Beaucoup savent brancher un outil d'IA ; mon travail est de savoir quoi tester, dans quel ordre, et pourquoi. La personne qui teste votre site est celle qui vous répond.</p>
-    </div>
-    <div class="cred">
-      <div><b>QA</b><p><strong>Plusieurs années de tests</strong>Consultant IT, notamment chez Accenture : stratégie de test, recette, non-régression.</p></div>
-      <div><b>PSPO</b><p><strong>Un regard produit</strong>Product Owner certifié : je priorise ce qui compte pour votre activité, pas ce qui est facile à tester.</p></div>
-      <div><b>IA</b><p><strong>Un coût maîtrisé</strong>L'IA et l'automatisation font le travail répétitif, ce qui rend un suivi régulier accessible à une PME.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="faq">
+<section class="band alt" id="faq">
   <div class="wrap faq">
     <h2>Vos questions avant de commencer.</h2>
     <div>
@@ -518,13 +505,29 @@ footer details{max-width:620px}footer summary{cursor:pointer}
   </div>
 </section>
 
+<section class="band" id="profil">
+  <div class="wrap prof">
+    <div class="portrait"><img src="images/lucas-zarka.webp" alt="Lucas Zarka, en chemise blanche, souriant" width="800" height="1000" loading="lazy"></div>
+    <div>
+      <h2>Savoir quoi tester, c'est mon métier.</h2>
+      <p class="lead">Je m'appelle Lucas Zarka et je suis test lead. J'ai piloté des campagnes de tests pour de grandes maisons de luxe, jusqu'au feu vert avant la mise en production. Avec Q-AI, je mets cette rigueur au service de votre site, et c'est moi qui vous réponds.</p>
+      <ul class="cred">
+        <li><strong>Accenture et Adone Conseil</strong>Plus de trois ans en tests, support et assurance qualité.</li>
+        <li><strong>Plus de 40 testeurs coordonnés</strong>Sur le déploiement d'un logiciel de gestion SAP, en français et en anglais.</li>
+        <li><strong>Product Owner certifié (PSPO I)</strong>Je teste d'abord ce qui compte pour votre activité.</li>
+      </ul>
+      <a class="btn" href="https://www.linkedin.com/in/lucas-zarka" target="_blank" rel="noopener">Voir mon profil LinkedIn</a>
+    </div>
+  </div>
+</section>
+
 <section class="band alt" id="contact">
   <div class="wrap ct">
     <div>
       <h2>Parlons de vos parcours critiques.</h2>
       <p class="lead">Un premier échange de 30 minutes pour identifier ce qui mérite d'être surveillé chez vous. Sans engagement.</p>
       <div class="coords">
-        <div><span>E-mail</span><a id="c-mail" href="mailto:contact@qai.com">contact@qai.com</a></div>
+        <div><span>E-mail</span><a id="c-mail" href="mailto:lucas.zarka@icloud.com">lucas.zarka@icloud.com</a></div>
         <div><span>Téléphone</span><a id="c-tel" href="tel:0683149936">06.83.14.99.36</a></div>
         <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/lucas-zarka" target="_blank" rel="noopener">linkedin.com/in/lucas-zarka</a></div>
       </div>
@@ -561,7 +564,7 @@ footer details{max-width:620px}footer summary{cursor:pointer}
    email / telephone : vos coordonnées affichées sur le site.
    formEndpoint      : l'adresse du service de formulaire (ex. Formspree : https://formspree.io/f/XXXXXXX).
    Tant que formEndpoint est vide, le formulaire n'envoie rien et le dit. */
-const CONTACT = { email: 'contact@qai.com', telephone: '06.83.14.99.36', formEndpoint: 'https://formspree.io/f/mqpbeyeo' };
+const CONTACT = { email: 'lucas.zarka@icloud.com', telephone: '06.83.14.99.36', formEndpoint: 'https://formspree.io/f/mqpbeyeo' };
 
 /* ---------- coordonnées ---------- */
 const $ = (s, r = document) => r.querySelector(s);
